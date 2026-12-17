@@ -2,6 +2,13 @@
 
 All notable changes to Aurelia. Verified on **Windows 11 build 26200 (25H2), x64**, on .NET 9.
 
+## 0.17.1
+
+**Aurelia no longer blocks restart and shut down.** When Windows asked whether it could end the
+session, Aurelia answered "no", so every restart and shut down stopped at "Aurelia is preventing
+restart". Windows had usually closed your other apps by then; if you walked away, it gave up and
+left you signed in without them. Aurelia now saves its settings and lets Windows carry on.
+
 ## 0.17.0
 
 **Discord no longer thinks Aurelia is a game.** Discord matches running programs against a public

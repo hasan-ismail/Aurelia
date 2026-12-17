@@ -459,7 +459,11 @@ namespace Aurelia
                         RelaunchHelper.RestartFlags.RESTART_NO_REBOOT);
 
                     AppLifecycleManager.PrepareToDie();
-                    return IntPtr.Zero;
+
+                    // WM_QUERYENDSESSION asks "may the session end?": nonzero means yes.
+                    // Returning 0 vetoed every shutdown and restart. Windows closed the
+                    // other apps, waited on Aurelia, then gave up and left the session running.
+                    return new IntPtr(1);
                 });
         }
 
