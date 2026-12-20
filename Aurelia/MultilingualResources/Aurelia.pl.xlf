@@ -236,10 +236,6 @@
           <source>Open a new issue</source>
           <target state="translated">Otwórz nowe issue</target>
         </trans-unit>
-        <trans-unit id="About.RateAndReview" translate="yes" xml:space="preserve">
-          <source>Rate and Review on Microsoft Store</source>
-          <target state="final">Oceń i zrecenzuj aplikację w sklepie Microsoft Store</target>
-        </trans-unit>
         <trans-unit id="About.Version" translate="yes" xml:space="preserve">
           <source>Version : </source>
           <target state="final" state-qualifier="mt-suggestion">Wersja: </target>

@@ -185,9 +185,6 @@
   <data name="About.OpenNewIssue" xml:space="preserve">
     <value>فتح مشكلة جديدة</value>
   </data>
-  <data name="About.RateAndReview" xml:space="preserve">
-    <value>قيم البرنامج على متجر مايكروسوفت</value>
-  </data>
   <data name="About.Version" xml:space="preserve">
     <value>الإصدار: </value>
   </data>

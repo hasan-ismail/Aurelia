@@ -1,6 +1,37 @@
 # Changelog
 
-All notable changes to Aurelia. Verified on **Windows 11 build 26200 (25H2), x64**, on .NET 9.
+All notable changes to Aurelia. Verified on **Windows 11 build 26300, x64** (0.18.0; earlier releases on build 26200), on .NET 9.
+
+## 0.18.0
+
+**Voice typing.** Press **Ctrl + Alt + V** in any text box, talk, and your words are typed about a
+second after you say them. Speech recognition is Whisper running on the Intel NPU through OpenVINO,
+so it's private (nothing leaves the PC, and no audio is kept) and light on the battery. Only words
+that have stopped changing are typed, so nothing is ever erased and retyped. A small overlay at the
+bottom of the screen shows the mic level, the words in progress and the status; it can be clicked
+and dragged without taking the keyboard from the window you're dictating into. If you click into
+another window mid-sentence, typing pauses and resumes when you come back. It comes in an ice look
+and, when Aurelia's Jellyfish theme is on, a Jellyfish look with the same live jellyfish drifting
+through it. The model loads at startup with a short splash, is unloaded after 15 idle minutes, and
+reloads on the next press while it already records, so nothing said during the load is lost. Turn
+it on in Settings → Voice typing; a one-time setup installs the speech model.
+
+**Flyouts and voice typing each have their own switch.** Use either one, or both. With flyouts
+off, Windows shows its own volume and brightness popups again and Aurelia keeps running for voice
+typing.
+
+**A new settings window** with cards, descriptions for every option, and a Jellyfish banner when
+that theme is on.
+
+**One brightness slider for every screen.** The laptop panel and external monitors now move
+together. On ASUS dual-screen laptops, ScreenXpert keeps the second panel in step as before; the
+old per-display sliders and link button are gone. Scrolling over the slider changes brightness.
+Aurelia also no longer writes a brightness value to your displays when it starts.
+
+Removed leftovers from the project Aurelia was forked from: the old MSIX packaging projects and
+their prebuilt binaries, the code of conduct, issue templates and developer docs written for that
+project, and unused code. The MIT notices for code still inherited from it stay in `NOTICE.md`,
+which now also lists every other third-party component.
 
 ## 0.17.1
 

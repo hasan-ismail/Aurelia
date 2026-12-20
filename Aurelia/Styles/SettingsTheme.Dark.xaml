@@ -1,0 +1,66 @@
+<!--
+    Settings window colours for the dark theme. Merged into App.xaml's ThemeResources "Dark"
+    dictionary, so ModernWpf swaps it in whenever the app theme changes. Shape and type tokens that
+    don't change with the theme are in SettingsTheme.xaml.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.modernwpf.com/2019"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <LinearGradientBrush x:Key="SettingsWindowBackgroundBrush" StartPoint="0,0" EndPoint="0.6,1">
+        <GradientStop Color="#FF232326" Offset="0" />
+        <GradientStop Color="#FF1B1B1E" Offset="1" />
+    </LinearGradientBrush>
+    <!-- Jellyfish, dark: the deep sea the flyouts swim in. -->
+    <LinearGradientBrush x:Key="SettingsJellyfishWindowBackgroundBrush" StartPoint="0,0" EndPoint="0.6,1">
+        <GradientStop Color="#FF0F2430" Offset="0" />
+        <GradientStop Color="#FF0A1923" Offset="0.5" />
+        <GradientStop Color="#FF071119" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="SettingsPaneOverlayBrush" Color="#FF202023" />
+    <SolidColorBrush x:Key="SettingsJellyfishPaneOverlayBrush" Color="#FF0C1C26" />
+    <SolidColorBrush x:Key="SettingsJellyfishGlowBrush" Color="#2445D8F2" />
+
+    <SolidColorBrush x:Key="SettingsLayerBackgroundBrush" Color="#0AFFFFFF" />
+    <SolidColorBrush x:Key="SettingsLayerBorderBrush" Color="#14FFFFFF" />
+
+    <SolidColorBrush x:Key="SettingsCardBackgroundBrush" Color="#0DFFFFFF" />
+    <SolidColorBrush x:Key="SettingsCardHoverOverlayBrush" Color="#08FFFFFF" />
+    <SolidColorBrush x:Key="SettingsCardPressedOverlayBrush" Color="#03FFFFFF" />
+    <!-- A faint lit rim along the top, like the flyouts' glass. -->
+    <LinearGradientBrush x:Key="SettingsCardBorderBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#1FFFFFFF" Offset="0" />
+        <GradientStop Color="#0DFFFFFF" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="SettingsDividerBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="SettingsSubtleFillBrush" Color="#0AFFFFFF" />
+
+    <SolidColorBrush x:Key="SettingsPrimaryTextBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="SettingsSecondaryTextBrush" Color="#C5FFFFFF" />
+    <SolidColorBrush x:Key="SettingsTertiaryTextBrush" Color="#8FFFFFFF" />
+    <SolidColorBrush x:Key="SettingsDisabledTextBrush" Color="#5DFFFFFF" />
+
+    <SolidColorBrush x:Key="SettingsAccentTextBrush" Color="{ui:ThemeResource SystemAccentColorLight2}" />
+    <SolidColorBrush x:Key="SettingsAccentIconBrush" Color="{ui:ThemeResource SystemAccentColorLight1}" />
+    <SolidColorBrush x:Key="SettingsAccentSoftBrush" Color="{ui:ThemeResource SystemAccentColor}" Opacity="0.18" />
+    <SolidColorBrush x:Key="SettingsAccentFillBrush" Color="{ui:ThemeResource SystemAccentColorLight2}" />
+    <SolidColorBrush x:Key="SettingsTextOnAccentBrush" Color="#E4000000" />
+
+    <SolidColorBrush x:Key="SettingsKeyCapBackgroundBrush" Color="#17FFFFFF" />
+    <SolidColorBrush x:Key="SettingsKeyCapBorderBrush" Color="#24FFFFFF" />
+    <SolidColorBrush x:Key="SettingsKeyCapShadowBrush" Color="#66000000" />
+
+    <SolidColorBrush x:Key="SettingsInfoBackgroundBrush" Color="#0DFFFFFF" />
+    <SolidColorBrush x:Key="SettingsSuccessBackgroundBrush" Color="#FF393D1B" />
+    <SolidColorBrush x:Key="SettingsWarningBackgroundBrush" Color="#FF433519" />
+    <SolidColorBrush x:Key="SettingsErrorBackgroundBrush" Color="#FF442726" />
+    <SolidColorBrush x:Key="SettingsSuccessBrush" Color="#FF6CCB5F" />
+    <SolidColorBrush x:Key="SettingsWarningBrush" Color="#FFFCE100" />
+    <SolidColorBrush x:Key="SettingsErrorBrush" Color="#FFFF99A4" />
+    <SolidColorBrush x:Key="SettingsNeutralStatusBrush" Color="#8FFFFFFF" />
+
+    <SolidColorBrush x:Key="SettingsHeroBaseBrush" Color="#FF1E1E22" />
+    <sys:Double x:Key="SettingsHeroAccentOpacity">0.34</sys:Double>
+</ResourceDictionary>

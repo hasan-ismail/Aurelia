@@ -1,0 +1,38 @@
+<!--
+    Design tokens for the settings window that don't change with the theme: shape, type and the
+    deep sea behind the Jellyfish banners. The theme colours (surfaces, text, status) are in
+    SettingsTheme.Light/Dark/HighContrast.xaml, merged into App.xaml's theme dictionaries. Card
+    fills there are translucent on purpose: over the plain background they read as neutral
+    Windows 11 cards, and over the Jellyfish background they pick up its deep-sea tint.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.modernwpf.com/2019"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ============================ Shape and type ============================ -->
+    <CornerRadius x:Key="SettingsCardCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="SettingsTileCornerRadius">10</CornerRadius>
+    <CornerRadius x:Key="SettingsHeroCornerRadius">12</CornerRadius>
+    <Thickness x:Key="SettingsCardPadding">16,12,16,12</Thickness>
+    <sys:Double x:Key="SettingsCardMinHeight">64</sys:Double>
+    <sys:Double x:Key="SettingsContentMaxWidth">1000</sys:Double>
+    <Thickness x:Key="SettingsPageContentMargin">36,0,36,40</Thickness>
+
+    <FontFamily x:Key="SettingsTextFontFamily">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="SettingsDisplayFontFamily">Segoe UI Variable Display, Segoe UI</FontFamily>
+
+    <!-- The deep sea behind the Jellyfish hero banner. Always dark, whatever the app theme, so the
+         text on it is always white. -->
+    <LinearGradientBrush x:Key="SettingsDeepSeaBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF123247" Offset="0" />
+        <GradientStop Color="#FF0B2132" Offset="0.45" />
+        <GradientStop Color="#FF06121D" Offset="1" />
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="SettingsDeepSeaGlowBrush" Center="0.82,0.1" GradientOrigin="0.82,0.1" RadiusX="0.65" RadiusY="1.1">
+        <GradientStop Color="#5545D8F2" Offset="0" />
+        <GradientStop Color="#1A45D8F2" Offset="0.45" />
+        <GradientStop Color="#0045D8F2" Offset="1" />
+    </RadialGradientBrush>
+</ResourceDictionary>

@@ -15,14 +15,23 @@
                 <ui:ThemeResources>
                     <ui:ThemeResources.ThemeDictionaries>
                         <ResourceDictionary x:Key="Light" ui:ThemeDictionary.Key="Light" local:ToolkitThemeDictionary.Key="Light">
+                            <ResourceDictionary.MergedDictionaries>
+                                <ResourceDictionary Source="Styles/SettingsTheme.Light.xaml" />
+                            </ResourceDictionary.MergedDictionaries>
                             <SolidColorBrush x:Key="FlyoutBackground" Color="#EFEFEF" />
                         </ResourceDictionary>
 
                         <ResourceDictionary x:Key="Dark" ui:ThemeDictionary.Key="Dark" local:ToolkitThemeDictionary.Key="Dark">
+                            <ResourceDictionary.MergedDictionaries>
+                                <ResourceDictionary Source="Styles/SettingsTheme.Dark.xaml" />
+                            </ResourceDictionary.MergedDictionaries>
                             <SolidColorBrush x:Key="FlyoutBackground" Color="#222222" />
                         </ResourceDictionary>
 
                         <ResourceDictionary x:Key="HighContrast" ui:ThemeDictionary.Key="HighContrast" local:ToolkitThemeDictionary.Key="HighContrast">
+                            <ResourceDictionary.MergedDictionaries>
+                                <ResourceDictionary Source="Styles/SettingsTheme.HighContrast.xaml" />
+                            </ResourceDictionary.MergedDictionaries>
                             <SolidColorBrush x:Key="FlyoutBackground" Color="{ui:ThemeResource SystemColorWindowColor}" />
                         </ResourceDictionary>
                     </ui:ThemeResources.ThemeDictionaries>
@@ -30,6 +39,9 @@
                 <ui:XamlControlsResources />
                 <ResourceDictionary Source="Styles/Button.xaml" />
                 <ResourceDictionary Source="Styles/ToggleButton.xaml" />
+                <!-- Settings window: shape and type tokens, then its styles and converters. (Its theme colours are merged into the theme dictionaries above.) -->
+                <ResourceDictionary Source="Styles/SettingsTheme.xaml" />
+                <ResourceDictionary Source="Styles/Settings.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Glass sheen: a soft specular wash across the top of a card, plus a brighter

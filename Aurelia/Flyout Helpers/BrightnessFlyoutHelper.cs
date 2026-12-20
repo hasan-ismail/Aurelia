@@ -19,12 +19,8 @@ namespace Aurelia
 
             BrightnessManager.Initialize();
 
-            // Restore the user's link/unlink choice, and keep it saved as they toggle it from the
-            // lock button in the flyout.
-            BrightnessManager.Instance.IsSyncEnabled = AppDataHelper.BrightnessSyncEnabled;
-            BrightnessManager.Instance.SyncEnabledChanged += (_, _) =>
-                AppDataHelper.BrightnessSyncEnabled = BrightnessManager.Instance.IsSyncEnabled;
-
+            // A single slider that moves every display together; there is no per-display or
+            // link/unlink choice to restore.
             brightnessControl = new BrightnessControl();
 
             PrimaryContent = brightnessControl;

@@ -185,9 +185,6 @@
   <data name="About.OpenNewIssue" xml:space="preserve">
     <value>新しいIssueを開く</value>
   </data>
-  <data name="About.RateAndReview" xml:space="preserve">
-    <value>Microsoft Store の評価とレビュー</value>
-  </data>
   <data name="About.Version" xml:space="preserve">
     <value>バージョン : </value>
   </data>

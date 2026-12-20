@@ -236,10 +236,6 @@
           <source>Open a new issue</source>
           <target state="translated">새로운 issue 열기</target>
         </trans-unit>
-        <trans-unit id="About.RateAndReview" translate="yes" xml:space="preserve">
-          <source>Rate and Review on Microsoft Store</source>
-          <target state="translated">Microsoft Store에서 평점 및 리뷰 작성하기</target>
-        </trans-unit>
         <trans-unit id="About.Version" translate="yes" xml:space="preserve">
           <source>Version : </source>
           <target state="translated">버전 : </target>

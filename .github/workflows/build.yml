@@ -1,9 +1,5 @@
 # Builds Aurelia as a portable, self-contained app.
 #
-# The original project shipped only an MSIX bundle, which has to be signed. When that signing
-# certificate expired users could no longer install the app at all, and there was no other download
-# (see upstream issues #1507, #1494, #1471).
-#
 # This produces two unsigned, self-contained artifacts per architecture, neither of which needs a
 # certificate or a .NET install:
 #   * Aurelia-Setup-<arch>.exe      - a per-user Inno Setup installer

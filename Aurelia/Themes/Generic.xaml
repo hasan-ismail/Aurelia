@@ -5,6 +5,7 @@
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/Styles/ContentScrollViewer.xaml" />
+        <ResourceDictionary Source="/Styles/SettingsControls.xaml" />
     </ResourceDictionary.MergedDictionaries>
     
     <Style TargetType="controls:CrossFadeContentControl">

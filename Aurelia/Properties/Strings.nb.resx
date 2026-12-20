@@ -185,9 +185,6 @@
   <data name="About.OpenNewIssue" xml:space="preserve">
     <value>Åpne et nytt problem</value>
   </data>
-  <data name="About.RateAndReview" xml:space="preserve">
-    <value>Vurder og se gjennom på Microsoft Store</value>
-  </data>
   <data name="About.Version" xml:space="preserve">
     <value>Versjon: </value>
   </data>

@@ -56,6 +56,9 @@ namespace Aurelia
 
         public BrightnessFlyoutHelper BrightnessFlyoutHelper { get; set; }
 
+        /// <summary>The Aurelia Voice module (voice typing on the NPU). Independent of the flyouts.</summary>
+        public Voice.VoiceTypingService VoiceTyping { get; } = new();
+
         private DefaultFlyout defaultFlyout = DefaultValuesStore.PreferredDefaultFlyout;
 
         public DefaultFlyout DefaultFlyout
@@ -65,7 +68,38 @@ namespace Aurelia
             {
                 if (SetProperty(ref defaultFlyout, value))
                 {
+                    if (value != DefaultFlyout.WindowsDefault && value != lastFlyoutChoice)
+                    {
+                        lastFlyoutChoice = value;
+                        AppDataHelper.LastFlyoutChoice = value;
+                    }
+
                     OnDefaultFlyoutChanged();
+                    OnPropertyChanged(nameof(FlyoutsEnabled));
+                }
+            }
+        }
+
+        /// <summary>
+        /// What "on" restores: the last choice other than WindowsDefault. Persisted, so switching
+        /// flyouts off and restarting Aurelia still brings back None if that was the choice.
+        /// </summary>
+        private DefaultFlyout lastFlyoutChoice = DefaultFlyout.Aurelia;
+
+        /// <summary>
+        /// Master switch for all of Aurelia's flyouts. Off gives Windows its own flyouts back while
+        /// Aurelia keeps running (for voice typing). Stored as <see cref="DefaultFlyout"/>, so there is
+        /// one source of truth: off is <see cref="DefaultFlyout.WindowsDefault"/>, and on restores the
+        /// last other choice (Aurelia, or None to hide them all).
+        /// </summary>
+        public bool FlyoutsEnabled
+        {
+            get => defaultFlyout != DefaultFlyout.WindowsDefault;
+            set
+            {
+                if (value != FlyoutsEnabled)
+                {
+                    DefaultFlyout = value ? lastFlyoutChoice : DefaultFlyout.WindowsDefault;
                 }
             }
         }
@@ -146,6 +180,9 @@ namespace Aurelia
             var lkkyEnabled = AppDataHelper.LockKeysModuleEnabled;
             var brEnabled = AppDataHelper.BrightnessModuleEnabled;
 
+            var lastChoice = AppDataHelper.LastFlyoutChoice;
+            lastFlyoutChoice = lastChoice == DefaultFlyout.WindowsDefault ? DefaultFlyout.Aurelia : lastChoice;
+
             DefaultFlyout = AppDataHelper.DefaultFlyout;
 
             DefaultFlyoutPosition = AppDataHelper.DefaultFlyoutPosition;
@@ -193,6 +230,10 @@ namespace Aurelia
             }
 
             #endregion
+
+            // Aurelia Voice runs whether or not the flyouts are on, and vice versa.
+            VoiceTyping.OpenSettingsRequested += (_, _) => ShowSettingsWindow("voice_typing");
+            VoiceTyping.Initialize();
 
             HasInitialized = true;
             Initialized?.Invoke(this, EventArgs.Empty);
@@ -428,6 +469,11 @@ namespace Aurelia
             {
                 NativeFlyoutHandler.Instance.HideNativeFlyout();
             }
+            if (defaultFlyout == DefaultFlyout.Aurelia && HasInitialized)
+            {
+                // Catch up on a render-loop fix skipped while the flyouts were off.
+                RenderLoopFix.ApplySkippedFix();
+            }
 
             AppDataHelper.DefaultFlyout = defaultFlyout;
         }
@@ -452,6 +498,17 @@ namespace Aurelia
             hookManager.RegisterCallbackForMessage((uint)WindowMessage.WM_QUERYENDSESSION,
                 (_, _, _, _) =>
                 {
+                    // Ask Aurelia Voice to quit without waiting for it: nothing here may delay the
+                    // shutdown. If Windows ends Aurelia first, the job object takes the sidecar along.
+                    try
+                    {
+                        VoiceTyping.ShutdownFast();
+                    }
+                    catch
+                    {
+                        // Never let this stop the session from ending.
+                    }
+
                     RelaunchHelper.RegisterApplicationRestart(
                         JumpListHelper.arg_appupdated,
                         RelaunchHelper.RestartFlags.RESTART_NO_CRASH |
@@ -532,17 +589,40 @@ namespace Aurelia
         public static void SafelyExitApplication()
         {
             NativeFlyoutHandler.Instance.ShowNativeFlyout();
+
+            // Sends the sidecar "quit" and gives it up to 2 s before killing it.
+            try
+            {
+                Instance?.VoiceTyping.Shutdown();
+            }
+            catch
+            {
+                // Exiting regardless; the job object kills the sidecar with us.
+            }
+
             Environment.Exit(0);
         }
 
-        public static void ShowSettingsWindow()
+        /// <param name="pageTag">Optional page to show, e.g. "voice_typing". Unknown tags are ignored.</param>
+        public static void ShowSettingsWindow(string pageTag = null)
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
                 Instance.SettingsWindow ??= new SettingsWindow();
                 Instance.SettingsWindow.Show();
+
+                if (Instance.SettingsWindow.WindowState == WindowState.Minimized)
+                {
+                    Instance.SettingsWindow.WindowState = WindowState.Normal;
+                }
+
                 Instance.SettingsWindow.Activate();
                 Instance.SettingsWindow.Focus();
+
+                if (!string.IsNullOrEmpty(pageTag))
+                {
+                    Instance.SettingsWindow.NavigateTo(pageTag);
+                }
             });
         }
     }

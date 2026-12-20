@@ -1,7 +1,8 @@
 # Aurelia
 
 Beautiful on-screen flyouts for Windows — volume, media, brightness, airplane mode and lock keys,
-in translucent glass instead of the plain grey box Windows shows you.
+in translucent glass instead of the plain grey box Windows shows you — and voice typing that runs
+entirely on your PC's NPU.
 
 [![Build](https://github.com/hasan-ismail/Aurelia/actions/workflows/build.yml/badge.svg)](https://github.com/hasan-ismail/Aurelia/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/hasan-ismail/Aurelia?logo=github)](https://github.com/hasan-ismail/Aurelia/releases/latest)
@@ -10,8 +11,11 @@ in translucent glass instead of the plain grey box Windows shows you.
 
 Press a volume, media or brightness key and Windows shows a small popup in the corner. Aurelia
 replaces it with something worth looking at — real media controls, a proper volume slider, a live
-seek bar, per-display brightness, and a glass surface that catches the light as your cursor moves
-across it.
+seek bar, one brightness slider for all your screens, and a glass surface that catches the light
+as your cursor moves across it.
+
+Press **Ctrl + Alt + V** and talk, and your words are typed wherever the caret is — Google Docs,
+Notepad, a chat box. Speech recognition runs locally on the Intel NPU; nothing leaves your machine.
 
 Your built-in flyout isn't modified. It's hidden while Aurelia is running, and Windows goes straight
 back to normal when you quit.
@@ -72,7 +76,7 @@ Pick a theme, then tune it — or ignore the presets entirely and set the accent
 
 - **Volume** — a real slider, click the icon to mute, scroll to adjust
 - **Media** — play/pause, next/previous, shuffle, repeat, stop, and a seek bar that actually moves
-- **Brightness** — per display, with a link button to move them together or set them apart
+- **Brightness** — one slider moves every screen together: the laptop panel and external monitors
 - **Airplane mode**
 - **Lock keys** — Caps Lock, Num Lock, Scroll Lock and Insert/Overtype
 
@@ -87,10 +91,20 @@ Pick a theme, then tune it — or ignore the presets entirely and set the accent
 - Choose which monitor it appears on
 - Configurable timeout, alignment and stacking direction
 
+**Voice typing** ([details](npu-dictate/README.md))
+
+- Press a hotkey (Ctrl + Alt + V, or your own) and talk; words appear about a second after you say them
+- Runs Whisper on the Intel NPU through OpenVINO — private, fast and easy on the battery
+- Only stable words are typed, so nothing is ever erased and retyped
+- A small overlay shows the level, the words in progress and the status, and never takes the focus
+- Ice and Jellyfish looks; follows Aurelia's Jellyfish theme
+- One-time setup from the Voice typing settings page
+
 **Behaviour**
 
-- Every module can be turned off individually
-- Or turn the whole thing off and get the Windows flyouts back, without uninstalling
+- Flyouts and voice typing each have their own switch: use either one, or both
+- Every flyout module can be turned off individually
+- Turn the flyouts off to get the Windows ones back, without uninstalling
 - Start with Windows, optional
 - Animations honour the Windows "Show animations" accessibility setting
 - Translated into 30+ languages
@@ -105,8 +119,8 @@ Everything is configurable, per module:
 |:-:|:-:|
 | ![General settings](docs/images/settings-general.png) | ![Layout settings](docs/images/settings-layout.png) |
 
-Media controls depend on what the playing app reports to Windows. See
-[which players support what](docs/GSMTC-Support-And-Popular-Apps.md).
+Media controls depend on what the playing app reports to Windows, so some apps offer fewer buttons
+than others.
 
 > There's no flyout for keyboard backlight or the Fn key. Those aren't key presses — they're
 > hardware signals handled by your OEM's driver, so no application can see them.
@@ -140,11 +154,8 @@ this app.
 
 ## Credits
 
-Aurelia takes its inspiration from [ModernFlyouts](https://github.com/ModernFlyouts-Community/ModernFlyouts)
-by [ShankarBUS](https://github.com/ShankarBUS/) and its contributors, which itself grew out of
-[AudioFlyout](https://github.com/ADeltaX/AudioFlyout) by [ADeltaX](https://github.com/ADeltaX/).
-Aurelia shares MIT-licensed code with that lineage, so their copyright notices are kept in
-[NOTICE.md](NOTICE.md). Thanks to everyone who worked on them.
+Aurelia started as a fork of ModernFlyouts, and still contains MIT-licensed code from it; that
+code's copyright notices are kept in [NOTICE.md](NOTICE.md), as its licence requires.
 
 Built with [NAudio](https://github.com/naudio/NAudio),
 [ModernWpf](https://github.com/Kinnara/ModernWpf) and

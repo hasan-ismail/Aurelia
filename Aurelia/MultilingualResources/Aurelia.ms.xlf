@@ -236,10 +236,6 @@
           <source>Open a new issue</source>
           <target state="needs-review-translation" state-qualifier="mt-suggestion">Buka isu baru</target>
         </trans-unit>
-        <trans-unit id="About.RateAndReview" translate="yes" xml:space="preserve">
-          <source>Rate and Review on Microsoft Store</source>
-          <target state="needs-review-translation" state-qualifier="mt-suggestion">Kadar dan Semakan di Microsoft Store</target>
-        </trans-unit>
         <trans-unit id="About.Version" translate="yes" xml:space="preserve">
           <source>Version : </source>
           <target state="needs-review-translation" state-qualifier="mt-suggestion">Versi: </target>

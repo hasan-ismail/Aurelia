@@ -142,6 +142,13 @@ namespace Aurelia.Helpers
             set => SetValue(value);
         }
 
+        /// <summary>The last DefaultFlyout other than WindowsDefault: what the Flyouts switch turns back on.</summary>
+        public static DefaultFlyout LastFlyoutChoice
+        {
+            get => GetValue(DefaultValuesStore.PreferredDefaultFlyout);
+            set => SetValue(value);
+        }
+
         public static BindablePoint DefaultFlyoutPosition
         {
             get => GetValue(DefaultValuesStore.DefaultFlyoutPosition);
@@ -246,6 +253,24 @@ namespace Aurelia.Helpers
 
         #endregion
 
+        #region Voice typing (Aurelia Voice)
+
+        /// <summary>Whether the Aurelia Voice sidecar runs. Its own settings live in its config.json.</summary>
+        public static bool VoiceTypingEnabled
+        {
+            get => GetValue(DefaultValuesStore.VoiceTypingEnabled);
+            set => SetValue(value);
+        }
+
+        /// <summary>The Python venv the sidecar runs in.</summary>
+        public static string VoicePythonPath
+        {
+            get => GetValue(DefaultValuesStore.VoicePythonPath);
+            set => SetValue(value);
+        }
+
+        #endregion
+
         #endregion
 
         #region UI
@@ -313,14 +338,6 @@ namespace Aurelia.Helpers
         public static string FlyoutAccentColor
         {
             get => GetValue(DefaultValuesStore.FlyoutAccentColor);
-            set => SetValue(value);
-        }
-
-
-
-        public static bool BrightnessSyncEnabled
-        {
-            get => GetValue(DefaultValuesStore.BrightnessSyncEnabled);
             set => SetValue(value);
         }
 

@@ -104,16 +104,27 @@
     <Resource Include="Assets\Logo_Tray_White.ico" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Page Remove="Properties\DesignTimeResources.xaml" />
-  </ItemGroup>
+  <!-- Aurelia Voice: the Python sidecar ships as voice\ next to AureliaFlyouts.exe (SPEC §11.2),
+       with its folder structure kept (voice\npu_dictate\app.py, voice\tools\setup.ps1, ...). The
+       Python venv and the models are not shipped; tools\setup.ps1 installs them. -->
+  <PropertyGroup>
+    <VoiceSidecarDir>..\npu-dictate\</VoiceSidecarDir>
+  </PropertyGroup>
 
-  <ItemGroup>
-    <None Include="Properties\DesignTimeResources.xaml">
-      <ContainsDesignTimeResources>True</ContainsDesignTimeResources>
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </None>
+  <ItemGroup Label="Aurelia Voice sidecar">
+    <None Include="$(VoiceSidecarDir)npu_dictate\**\*.py"
+          Exclude="$(VoiceSidecarDir)npu_dictate\**\__pycache__\**;$(VoiceSidecarDir)npu_dictate\**\tests\**;$(VoiceSidecarDir)npu_dictate\**\test_*.py"
+          LinkBase="voice\npu_dictate" Visible="false"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(VoiceSidecarDir)npu_dictate\assets\*.onnx"
+          LinkBase="voice\npu_dictate\assets" Visible="false"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(VoiceSidecarDir)tools\setup.ps1" Link="voice\tools\setup.ps1" Visible="false"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(VoiceSidecarDir)requirements.txt" Link="voice\requirements.txt" Visible="false"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(VoiceSidecarDir)pyproject.toml" Link="voice\pyproject.toml" Visible="false"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
@@ -178,11 +189,5 @@
   <Target Name="MATPrerequisite" BeforeTargets="PrepareForBuild" Condition="!Exists('$(MSBuildExtensionsPath)\Microsoft\Multilingual App Toolkit\Microsoft.Multilingual.ResxResources.targets')" Label="MultilingualAppToolkit">
     <Warning Text="$(MSBuildProjectFile) is Multilingual build enabled, but the Multilingual App Toolkit is unavailable during the build. If building with Visual Studio, please check to ensure that toolkit is properly installed." />
   </Target>
-
-  <!-- A group of constants which help us to conditionally compile certain parts of the source code based on their need -->
-  <PropertyGroup>
-    <!-- Uncomment this when we need to render screenshots of Aurelia. If not needed comment it again to prohibit it from compiling -->
-    <!--<DefineConstants>Screenshots</DefineConstants>-->
-  </PropertyGroup>
 
 </Project>

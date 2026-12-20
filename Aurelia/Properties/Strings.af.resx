@@ -185,9 +185,6 @@
   <data name="About.OpenNewIssue" xml:space="preserve">
     <value>Maak 'n nuwe kwessie oop</value>
   </data>
-  <data name="About.RateAndReview" xml:space="preserve">
-    <value>Tarief en resensie op Microsoft-Winkel</value>
-  </data>
   <data name="About.Version" xml:space="preserve">
     <value>Weergawe: </value>
   </data>

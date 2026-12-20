@@ -9,7 +9,23 @@ namespace Aurelia
 {
     public class Program
     {
-        public const string AppName = "Aurelia";
+        /// <summary>
+        /// Names the single-instance mutex, the command pipe and the settings folder. Normally
+        /// "Aurelia". A development build can run beside the installed copy, without touching its
+        /// settings, by setting AURELIA_INSTANCE (letters, digits and dashes, e.g. "dev"), which
+        /// gives it its own mutex, pipe and %LOCALAPPDATA%\Aurelia-dev folder.
+        /// </summary>
+        public static readonly string AppName = ResolveAppName();
+
+        private static string ResolveAppName()
+        {
+            string instance = Environment.GetEnvironmentVariable("AURELIA_INSTANCE");
+
+            bool valid = !string.IsNullOrEmpty(instance) && instance.Length <= 32 &&
+                         System.Linq.Enumerable.All(instance, c => char.IsAsciiLetterOrDigit(c) || c == '-');
+
+            return valid ? "Aurelia-" + instance : "Aurelia";
+        }
         /// <summary>
         /// Filename of the running executable, without extension. Derived rather than hardcoded so
         /// it cannot go stale if the assembly is renamed.
@@ -23,16 +39,9 @@ namespace Aurelia
             Thread thread = new(() => {
                 AppLifecycleManager.StartApplication(args, () =>
                 {
-                    // Visual Studio App Center, which release builds used to report analytics and
-                    // crashes to, was retired by Microsoft on 31 March 2025. Starting it only cost a
-                    // failed network round-trip on every launch, so the SDK has been removed entirely.
                     // PrepareToDie covers the orderly exits; this catches the rest so a
                     // debounced settings write is never silently dropped.
                     AppDomain.CurrentDomain.ProcessExit += (_, _) => Helpers.SettingsStore.Flush();
-
-                    InitializePrivateUseClasses();
-
-                    AppDataMigration.Perform();
 
                     NativeFlyoutHandler.Instance = new NativeFlyoutHandler();
                     NativeFlyoutHandler.Instance.Initialize();
@@ -44,7 +53,7 @@ namespace Aurelia
                 });
             });
 
-            //If you lauch directly from the host bridge it won't be STA.
+            // WPF needs an STA thread of its own for the UI.
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
         }
@@ -103,13 +112,6 @@ namespace Aurelia
         {
             get => Assembly.GetExecutingAssembly()
                 .GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? string.Empty;
-        }
-
-        internal static void InitializePrivateUseClasses()
-        {
-#if Screenshots
-            FlyoutHandler.Initialized += (_, __) => Private.ScreenshotHelper.Initialize();
-#endif
         }
     }
 

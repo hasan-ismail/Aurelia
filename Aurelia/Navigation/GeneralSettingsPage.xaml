@@ -5,55 +5,200 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:Aurelia" xmlns:ui="http://schemas.modernwpf.com/2019"
       xmlns:controls="clr-namespace:Aurelia.Controls"
-      xmlns:toolkit="http://schemas.modernwpf.com/toolkit"
+      xmlns:converters="clr-namespace:Aurelia.Converters"
       xmlns:utils="clr-namespace:Aurelia.Utilities" xmlns:helpers="clr-namespace:Aurelia.Helpers"
       xmlns:resx="clr-namespace:Aurelia.Properties"
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800" DataContext="{x:Static local:FlyoutHandler.Instance}">
+    <Page.Resources>
+        <converters:BoolToObjectConverter x:Key="FlyoutsStatusConverter"
+                                          TrueValue="{x:Static resx:Strings.General_FlyoutsTile_On}"
+                                          FalseValue="{x:Static resx:Strings.General_FlyoutsTile_Off}" />
+        <converters:ResourceStringConverter x:Key="FlyoutKeyChoiceConverter" Prefix="General.FlyoutKey." />
+
+        <!-- "Windows default" now means flyouts off (the Flyouts switch), so only these two remain. -->
+        <x:Array x:Key="FlyoutKeyChoices" Type="local:DefaultFlyout">
+            <local:DefaultFlyout>Aurelia</local:DefaultFlyout>
+            <local:DefaultFlyout>None</local:DefaultFlyout>
+        </x:Array>
+
+        <!-- Hero text is white on the deep-sea banner and follows the theme on the accent one. -->
+        <Style x:Key="HeroTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SettingsPrimaryTextBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding UIManager.FlyoutJellyfishEnabled}" Value="True">
+                    <Setter Property="Foreground" Value="White" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="HeroSubTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SettingsSecondaryTextBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding UIManager.FlyoutJellyfishEnabled}" Value="True">
+                    <Setter Property="Foreground" Value="#D9FFFFFF" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
     <controls:ScrollViewerEx VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20,10">
-            <GroupBox Header="{x:Static resx:Strings.Settings_Behavior}">
-                <ui:SimpleStackPanel Spacing="10">
-                    <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_RunAtStartup}" IsOn="{Binding RunAtStartup}"
-                                     OnContent="{x:Static resx:Strings.Settings_On}"
-                                     OffContent="{x:Static resx:Strings.Settings_Off}" />
-                    <ComboBox ItemsSource="{x:Static helpers:LocalizationHelper.SupportedLanguages}"
-                              SelectedItem="{Binding Path=(helpers:LocalizationHelper.CurrentLanguage)}"
-                              MinWidth="240">
-                        <ui:ControlHelper.Header>
-                            <ui:SimpleStackPanel Orientation="Horizontal" Spacing="4"
-                                                 ToolTip="{x:Static resx:Strings.Settings_LanguageDescription}">
-                                <TextBlock Text="{x:Static resx:Strings.Settings_Language}" />
-                                <ui:FontIcon FontSize="14" Glyph="{x:Static utils:CommonGlyphs.Info}" />
-                            </ui:SimpleStackPanel>
-                        </ui:ControlHelper.Header>
+        <StackPanel Style="{StaticResource SettingsPageContentStyle}">
+
+            <!-- ============================ Hero banner ============================ -->
+            <Grid x:Name="Hero" MinHeight="148" Margin="0,0,0,16" controls:RoundedClip.Radius="12">
+                <!-- Every preset but Jellyfish: a soft wash of the accent over a card. -->
+                <Border Background="{DynamicResource SettingsHeroBaseBrush}" />
+                <Border Background="{DynamicResource SystemControlHighlightAccentBrush}"
+                        Opacity="{DynamicResource SettingsHeroAccentOpacity}">
+                    <Border.OpacityMask>
+                        <LinearGradientBrush StartPoint="1,0" EndPoint="0,1">
+                            <GradientStop Color="#FF000000" Offset="0" />
+                            <GradientStop Color="#55000000" Offset="0.55" />
+                            <GradientStop Color="#00000000" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.OpacityMask>
+                </Border>
+
+                <!-- Jellyfish: deep sea, a shaft of light, and jellyfish drifting up through it. -->
+                <Grid Visibility="{Binding UIManager.FlyoutJellyfishEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Border Background="{StaticResource SettingsDeepSeaBrush}" />
+                    <Border Background="{StaticResource SettingsDeepSeaGlowBrush}" />
+                    <controls:JellyfishLayer Count="7" Tint="{Binding UIManager.FlyoutAccentColor}">
+                        <controls:JellyfishLayer.OpacityMask>
+                            <!-- Fade them out behind the title so it always reads cleanly. -->
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#00000000" Offset="0" />
+                                <GradientStop Color="#14000000" Offset="0.45" />
+                                <GradientStop Color="#FF000000" Offset="0.78" />
+                            </LinearGradientBrush>
+                        </controls:JellyfishLayer.OpacityMask>
+                    </controls:JellyfishLayer>
+                </Grid>
+
+                <Border BorderThickness="1" CornerRadius="12" BorderBrush="{DynamicResource SettingsCardBorderBrush}" />
+
+                <Grid Margin="28,22,28,22" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Source="/Assets/Images/Aurelia_256.png" Width="72" Height="72" VerticalAlignment="Center"
+                           RenderOptions.BitmapScalingMode="HighQuality" />
+                    <StackPanel Grid.Column="1" Margin="22,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Aurelia" FontSize="34" FontWeight="SemiBold"
+                                   FontFamily="{DynamicResource SettingsDisplayFontFamily}"
+                                   Style="{StaticResource HeroTextStyle}" />
+                        <TextBlock Margin="1,2,0,0" FontSize="14" TextWrapping="Wrap"
+                                   Text="{x:Static resx:Strings.General_Tagline}"
+                                   Style="{StaticResource HeroSubTextStyle}" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <!-- ======================= The two features ======================= -->
+            <controls:ResponsiveGrid MinColumnWidth="260" MaxColumns="2" ColumnSpacing="12" RowSpacing="12">
+                <controls:FeatureTile x:Name="FlyoutsTile" Icon="{x:Static utils:CommonGlyphs.Volume3}"
+                                      Header="{x:Static resx:Strings.General_FlyoutsTile_Title}"
+                                      Description="{Binding FlyoutsEnabled, Converter={StaticResource FlyoutsStatusConverter}}"
+                                      Footer="{x:Static resx:Strings.General_FlyoutsTile_Footer}"
+                                      IsActive="{Binding FlyoutsEnabled}"
+                                      IsClickEnabled="True" Click="FlyoutsTile_Click"
+                                      AutomationProperties.Name="{x:Static resx:Strings.General_FlyoutsTile_Title}">
+                    <controls:CardToggle IsOn="{Binding FlyoutsEnabled}"
+                                         AutomationProperties.Name="{x:Static resx:Strings.General_FlyoutsTile_Title}" />
+                </controls:FeatureTile>
+
+                <controls:FeatureTile x:Name="VoiceTile" Icon="{x:Static utils:CommonGlyphs.Microphone}"
+                                      Header="{x:Static resx:Strings.Settings_Nav_VoiceTyping}"
+                                      Footer="{x:Static resx:Strings.General_VoiceTile_Footer}"
+                                      IsActive="{Binding VoiceTyping.IsEnabled}"
+                                      IsClickEnabled="True" Click="VoiceTile_Click"
+                                      AutomationProperties.Name="{x:Static resx:Strings.Settings_Nav_VoiceTyping}">
+                    <controls:FeatureTile.Description>
+                        <MultiBinding Converter="{StaticResource VoiceTileStatusConverter}">
+                            <Binding Path="VoiceTyping.IsEnabled" />
+                            <Binding Path="VoiceTyping.HostState" />
+                            <Binding Path="VoiceTyping.ModelState" />
+                            <Binding Path="VoiceTyping.IsDictating" />
+                            <Binding Path="VoiceTyping.Device" />
+                            <Binding Path="VoiceTyping.HotkeyDisplay" />
+                        </MultiBinding>
+                    </controls:FeatureTile.Description>
+                    <controls:CardToggle IsOn="{Binding VoiceTyping.IsEnabled}"
+                                         AutomationProperties.Name="{x:Static resx:Strings.Settings_Nav_VoiceTyping}" />
+                </controls:FeatureTile>
+            </controls:ResponsiveGrid>
+
+            <TextBlock Margin="2,10,0,28" Style="{StaticResource SettingsCaptionTextStyle}"
+                       Text="{x:Static resx:Strings.General_Independent}" />
+
+            <!-- Both off: Aurelia has nothing to do, so offer to close it (the old "Windows default" advice). -->
+            <controls:InfoBanner Margin="0,-12,0,28" Severity="Informational"
+                                 Title="{x:Static resx:Strings.General_BothOff_Title}"
+                                 Message="{x:Static resx:Strings.General_BothOff_Message}">
+                <controls:InfoBanner.Visibility>
+                    <MultiBinding Converter="{StaticResource AllFalseToVisibilityConverter}">
+                        <Binding Path="FlyoutsEnabled" />
+                        <Binding Path="VoiceTyping.IsEnabled" />
+                    </MultiBinding>
+                </controls:InfoBanner.Visibility>
+                <Button Content="{x:Static resx:Strings.General_Exit_Button}"
+                        Command="{x:Static utils:CommonCommands.ExitAppCommand}" />
+            </controls:InfoBanner>
+
+            <!-- ============================ Behavior ============================ -->
+            <controls:SettingsGroup Header="{x:Static resx:Strings.Settings_Behavior}">
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Startup}"
+                                       Header="{x:Static resx:Strings.Settings_RunAtStartup}"
+                                       Description="{x:Static resx:Strings.General_Startup_Description}">
+                    <controls:CardToggle IsOn="{Binding RunAtStartup}" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Globe}"
+                                       Header="{x:Static resx:Strings.Settings_Language}"
+                                       Description="{x:Static resx:Strings.Settings_LanguageDescription}">
+                    <ComboBox Style="{StaticResource SettingsCardComboBoxStyle}"
+                              ItemsSource="{x:Static helpers:LocalizationHelper.SupportedLanguages}"
+                              SelectedItem="{Binding Path=(helpers:LocalizationHelper.CurrentLanguage)}" />
+                </controls:SettingsCard>
+            </controls:SettingsGroup>
+
+            <!-- ============================ Flyouts ============================ -->
+            <controls:SettingsGroup Header="{x:Static resx:Strings.Settings_Nav_Flyouts}">
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Keyboard}"
+                                       Header="{x:Static resx:Strings.General_FlyoutKey_Header}"
+                                       Description="{x:Static resx:Strings.General_FlyoutKey_Description}"
+                                       IsEnabled="{Binding FlyoutsEnabled}">
+                    <ComboBox Style="{StaticResource SettingsCardComboBoxStyle}"
+                              ItemsSource="{StaticResource FlyoutKeyChoices}"
+                              SelectedItem="{Binding DefaultFlyout}"
+                              ui:ControlHelper.PlaceholderText="{x:Static resx:Strings.FlyoutsOff_Title}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource FlyoutKeyChoiceConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
                     </ComboBox>
-                </ui:SimpleStackPanel>
-            </GroupBox>
+                </controls:SettingsCard>
+            </controls:SettingsGroup>
 
-            <GroupBox Header="{x:Static resx:Strings.Settings_DefaultFlyout}">
-                <ui:SimpleStackPanel Spacing="10">
-                    <ui:RadioButtons x:Name="DefaultFlyoutSelector"
-                        Header="{x:Static resx:Strings.Settings_DefaultFlyoutDescription}"
-                        ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
-                        ItemsSource="{toolkit:EnumValues Type=local:DefaultFlyout}"
-                        SelectedItem="{Binding DefaultFlyout}" />
-                    <ui:SimpleStackPanel x:Name="WarningPanel" Spacing="10"
-                                         Visibility="{Binding ElementName=DefaultFlyoutSelector, Path=SelectedIndex,
-                                            Converter={StaticResource IndexToVisibilityConverter}}">
-                        <TextBlock Margin="0,5" Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
-                                   TextWrapping="Wrap" Text="{x:Static resx:Strings.Settings_DefaultFlyoutWarningMessage}" />
-                        <Button Content="{x:Static resx:Strings.ExitItemDescription}"
-                                Command="{x:Static utils:CommonCommands.ExitAppCommand}" />
-                    </ui:SimpleStackPanel>
-                </ui:SimpleStackPanel>
-            </GroupBox>
-
-            <GroupBox Header="{x:Static resx:Strings.Settings_Additional}">
-                <Button Style="{DynamicResource ButtonRevealStyle}"
-                        Content="{x:Static resx:Strings.Settings_ResetToDefaults}"
-                        Command="{x:Static utils:CommonCommands.ResetAppDataCommand}" />
-            </GroupBox>
+            <!-- ============================ Additional ============================ -->
+            <controls:SettingsGroup Header="{x:Static resx:Strings.Settings_Additional}">
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Reset}"
+                                       Header="{x:Static resx:Strings.Settings_ResetToDefaults}"
+                                       Description="{x:Static resx:Strings.General_Reset_Description}">
+                    <Button Style="{StaticResource SettingsCardButtonStyle}"
+                            Content="{x:Static resx:Strings.General_Reset_Button}"
+                            Command="{x:Static utils:CommonCommands.ResetAppDataCommand}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.PowerButton}"
+                                       Header="{x:Static resx:Strings.General_Exit_Header}"
+                                       Description="{x:Static resx:Strings.General_Exit_Description}">
+                    <Button Style="{StaticResource SettingsCardButtonStyle}"
+                            Content="{x:Static resx:Strings.General_Exit_Button}"
+                            Command="{x:Static utils:CommonCommands.ExitAppCommand}" />
+                </controls:SettingsCard>
+            </controls:SettingsGroup>
         </StackPanel>
     </controls:ScrollViewerEx>
 </Page>

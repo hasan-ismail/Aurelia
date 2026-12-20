@@ -1,8 +1,0 @@
-blank_issues_enabled: true
-contact_links:
-  - name: "\U0001F4E6 Download the latest build"
-    url: https://github.com/hasan-ismail/Aurelia/releases/latest
-    about: Installer and portable builds. Please check you are on the latest version before reporting a bug.
-  - name: "\U0001F527 What's changed"
-    url: https://github.com/hasan-ismail/Aurelia/blob/main/CHANGELOG.md
-    about: Release notes and the list of changes.

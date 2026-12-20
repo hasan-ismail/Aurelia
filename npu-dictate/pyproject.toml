@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "npu-dictate"
+description = "Aurelia Voice: live, fully local dictation on the Intel NPU through OpenVINO GenAI"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+authors = [{ name = "Hasan Ismail and Aurelia contributors" }]
+requires-python = ">=3.10"
+dynamic = ["version"]
+# Pinned versions live in requirements.txt. Never add torch, transformers, optimum or nncf:
+# tests/test_no_heavy_imports.py fails if any of them is imported by the app.
+dependencies = [
+    "openvino>=2026.5",
+    "openvino-genai>=2026.5",
+    "openvino-tokenizers>=2026.5",
+    "PySide6-Essentials>=6.8",
+    "sounddevice>=0.5",
+    "numpy>=2.0",
+    "onnxruntime>=1.20",
+    "soxr>=0.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+npu-dictate = "npu_dictate.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "npu_dictate.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["npu_dictate*"]
+
+[tool.setuptools.package-data]
+npu_dictate = ["assets/*.onnx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

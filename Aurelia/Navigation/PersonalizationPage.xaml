@@ -12,120 +12,188 @@
       xmlns:localui="clr-namespace:Aurelia.UI"
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800" DataContext="{x:Static local:FlyoutHandler.Instance}">
+    <Page.Resources>
+        <!--
+            One theme preset as a picture of itself: a miniature flyout in the preset's light/dark
+            mode, glass opacity, corner roundness and accent. Jellyfish gets its deep sea and live
+            jellyfish too.
+        -->
+        <DataTemplate x:Key="PresetTileTemplate" DataType="{x:Type localui:FlyoutThemePreset}">
+            <RadioButton GroupName="ThemePresets" Style="{StaticResource SettingsTileRadioButtonStyle}"
+                         Click="ThemePresetButton_Click" Tag="{Binding}"
+                         AutomationProperties.Name="{Binding Name}">
+                <RadioButton.IsChecked>
+                    <MultiBinding Converter="{StaticResource MultiEqualsConverter}" Mode="OneWay">
+                        <Binding Path="Name" />
+                        <Binding Path="DataContext.UIManager.FlyoutThemePresetName"
+                                 RelativeSource="{RelativeSource AncestorType=Page}" />
+                    </MultiBinding>
+                </RadioButton.IsChecked>
+                <StackPanel>
+                    <Grid Height="72" controls:RoundedClip.Radius="6">
+                        <Border Background="{Binding Theme, Converter={StaticResource PresetPreviewConverter}, ConverterParameter=Background}" />
+                        <Grid x:Name="Sea" Visibility="Collapsed">
+                            <Border Background="{StaticResource SettingsDeepSeaBrush}" />
+                            <Border Background="{StaticResource SettingsDeepSeaGlowBrush}" />
+                            <controls:JellyfishLayer Count="2" Tint="{Binding Accent}" />
+                        </Grid>
+
+                        <!-- The miniature flyout: glass card, then a slider in the accent colour. -->
+                        <Grid Width="92" Height="36" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border CornerRadius="{Binding CornerRadius, Converter={StaticResource PresetPreviewConverter}, ConverterParameter=Radius}"
+                                    Background="{Binding Theme, Converter={StaticResource PresetPreviewConverter}, ConverterParameter=Card}"
+                                    Opacity="{Binding BackgroundOpacity, Converter={StaticResource PresetPreviewConverter}, ConverterParameter=Opacity}" />
+                            <Border CornerRadius="{Binding CornerRadius, Converter={StaticResource PresetPreviewConverter}, ConverterParameter=Radius}"
+                                    BorderThickness="1" BorderBrush="#30FFFFFF" />
+                            <Grid Margin="10,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Ellipse Width="7" Height="7" Fill="{Binding Swatch}" VerticalAlignment="Center" />
+                                <Grid Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                    <Border Height="4" CornerRadius="2" Background="#55808080" />
+                                    <Border Height="4" CornerRadius="2" Background="{Binding Swatch}"
+                                            HorizontalAlignment="Left" Width="36" />
+                                    <Ellipse Width="10" Height="10" HorizontalAlignment="Left" Margin="31,0,0,0"
+                                             Fill="{Binding Swatch}" Stroke="#E6FFFFFF" StrokeThickness="1.5" />
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                    <TextBlock Margin="4,9,4,0" FontSize="13" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </RadioButton>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Jellyfish}" Value="True">
+                    <Setter TargetName="Sea" Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Page.Resources>
+
     <controls:ScrollViewerEx VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20,10">
-            <GroupBox Header="{x:Static resx:Strings.Settings_Appearance}">
-                <ui:SimpleStackPanel Spacing="10">
-                    <TextBlock Text="{x:Static resx:Strings.Settings_ThemePreset}"
-                               Style="{DynamicResource BodyTextBlockStyle}" />
-                    <TextBlock Text="{x:Static resx:Strings.Settings_ThemePresetDescription}"
-                               Style="{DynamicResource CaptionTextBlockStyle}"
-                               Opacity="0.7" Margin="0,-4,0,4" TextWrapping="Wrap" />
-                    <ItemsControl ItemsSource="{Binding UIManager.ThemePresets}" Margin="0,0,0,8">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel Orientation="Horizontal" />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Button Click="ThemePresetButton_Click" Tag="{Binding}"
-                                        Margin="0,0,8,8" Padding="10,8"
-                                        ui:ControlHelper.CornerRadius="8">
-                                    <ui:SimpleStackPanel Orientation="Horizontal" Spacing="8">
-                                        <Border Width="18" Height="18" CornerRadius="9"
-                                                Background="{Binding Swatch}" />
-                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
-                                    </ui:SimpleStackPanel>
-                                </Button>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+        <StackPanel Style="{StaticResource SettingsPageContentStyle}">
 
-                    <ui:RadioButtons Header="{x:Static resx:Strings.Settings_FlyoutTheme}"
-                                     ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
-                                     ItemsSource="{toolkit:EnumValues Type=ui:ElementTheme}"
-                                     SelectedItem="{Binding UIManager.FlyoutTheme}" />
-                    <ui:RadioButtons Header="{x:Static resx:Strings.Settings_AppTheme}"
-                                     ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
-                                     ItemsSource="{toolkit:EnumValues Type=ui:ElementTheme}"
-                                     SelectedItem="{Binding UIManager.AppTheme}" />
-                    <ui:RadioButtons Header="{x:Static resx:Strings.Settings_TopBarVisibility}"
-                                     ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
-                                     ItemsSource="{toolkit:EnumValues Type=localui:TopBarVisibility}"
-                                     SelectedItem="{Binding UIManager.TopBarVisibility}" />
-                    <ui:SimpleStackPanel Spacing="10" HorizontalAlignment="Left" Orientation="Horizontal">
-                        <Slider ui:ControlHelper.Header="{x:Static resx:Strings.Settings_FlyoutBackgroundOpacity}"
-                                Minimum="0" Maximum="100" HorizontalAlignment="Left"
-                                AutoToolTipPlacement="TopLeft" Width="240"
-                                IsMoveToPointEnabled="True" Value="{Binding UIManager.FlyoutBackgroundOpacity}" />
-                        <TextBlock Style="{DynamicResource BaseTextBlockStyle}"
-                                   VerticalAlignment="Center" Margin="0,22,0,0">
-                            <Run Text="{Binding Path=UIManager.FlyoutBackgroundOpacity, StringFormat={}{0:#0}%}" />
-                        </TextBlock>
-                    </ui:SimpleStackPanel>
-                    <ui:SimpleStackPanel Spacing="10" HorizontalAlignment="Left" Orientation="Horizontal">
-                        <Slider ui:ControlHelper.Header="{x:Static resx:Strings.Settings_FlyoutCornerRadius}"
-                                Minimum="0" Maximum="24" HorizontalAlignment="Left"
-                                AutoToolTipPlacement="TopLeft" Width="240"
-                                IsMoveToPointEnabled="True" Value="{Binding UIManager.FlyoutCornerRadius}" />
-                        <TextBlock Style="{DynamicResource BaseTextBlockStyle}"
-                                   VerticalAlignment="Center" Margin="0,22,0,0">
-                            <Run Text="{Binding Path=UIManager.FlyoutCornerRadius, StringFormat={}{0:#0}}" />
-                        </TextBlock>
-                    </ui:SimpleStackPanel>
-                    <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_FlyoutGlassEffect}"
-                                     IsOn="{Binding UIManager.FlyoutGlassEffectEnabled}"
-                                     OnContent="{x:Static resx:Strings.Settings_On}"
-                                     OffContent="{x:Static resx:Strings.Settings_Off}"
-                                     Visibility="{Binding UIManager.IsGlassEffectSupported, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                    <TextBlock Style="{DynamicResource CaptionTextBlockStyle}"
-                               Opacity="0.7" Margin="0,-6,0,0" TextWrapping="Wrap"
-                               Text="{x:Static resx:Strings.Settings_FlyoutGlassEffectDescription}"
-                               Visibility="{Binding UIManager.IsGlassEffectSupported, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                    <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_UseSystemAccentColor}"
-                                     IsOn="{Binding UIManager.UseSystemAccentColor, Mode=TwoWay}"
-                                     OnContent="{x:Static resx:Strings.Settings_On}"
-                                     OffContent="{x:Static resx:Strings.Settings_Off}" />
-                    <controls:ColorSelector Header="{x:Static resx:Strings.Settings_FlyoutAccentColor}"
-                                            SelectedColor="{Binding UIManager.FlyoutAccentColor, Mode=TwoWay}"
-                                            Visibility="{Binding UIManager.UseSystemAccentColor, Converter={StaticResource InvertBooleanToVisibilityConverter}}" />
-                    <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_TrayIconEnabled}"
-                                     IsOn="{Binding UIManager.TrayIconEnabled}"
-                                     OnContent="{x:Static resx:Strings.Settings_On}"
-                                     OffContent="{x:Static resx:Strings.Settings_Off}" />
-                    <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_UseColoredTrayIcon}"
-                                     IsOn="{Binding UIManager.UseColoredTrayIcon}"
-                                     OnContent="{x:Static resx:Strings.Settings_On}"
-                                     OffContent="{x:Static resx:Strings.Settings_Off}"
-                                     Visibility="{Binding UIManager.TrayIconEnabled,
-                                        Converter={StaticResource BooleanToVisibilityConverter}}" />
-                    <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_FlyoutAnimationEnabled}"
-                                     IsOn="{Binding UIManager.FlyoutAnimationEnabled}"
-                                     OnContent="{x:Static resx:Strings.Settings_On}"
-                                     OffContent="{x:Static resx:Strings.Settings_Off}" />
-                </ui:SimpleStackPanel>
-            </GroupBox>
+            <!-- ============================ Theme presets ============================ -->
+            <controls:SettingsGroup Header="{x:Static resx:Strings.Settings_ThemePreset}"
+                                    Description="{x:Static resx:Strings.Settings_ThemePresetDescription}">
+                <ItemsControl ItemsSource="{Binding UIManager.ThemePresets}" Focusable="False"
+                              ItemTemplate="{StaticResource PresetTileTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <controls:ResponsiveGrid MinColumnWidth="132" ColumnSpacing="10" RowSpacing="10" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </controls:SettingsGroup>
 
-            <GroupBox Header="{x:Static resx:Strings.Settings_Behavior}">
-                <ui:SimpleStackPanel Spacing="10">
-                    <ui:NumberBox Header="{x:Static resx:Strings.Settings_FlyoutTimeout}"
-                                  HorizontalAlignment="Left" Minimum="100"
-                                  SmallChange="50" LargeChange="100" MinWidth="240"
-                                  SpinButtonPlacementMode="Inline" Value="{Binding UIManager.FlyoutTimeout}">
-                        <ui:NumberBox.Description>
-                            <ui:SimpleStackPanel Margin="0,5,0,0" Orientation="Horizontal" Spacing="5">
-                                <Viewbox Height="16">
-                                    <Border>
-                                        <ui:SymbolIcon Symbol="SolidStar" />
-                                    </Border>
-                                </Viewbox>
-                                <TextBlock Text="{x:Static helpers:DefaultValuesStore.RecommendedFlyoutTimeout}" />
-                            </ui:SimpleStackPanel>
-                        </ui:NumberBox.Description>
-                    </ui:NumberBox>
-                </ui:SimpleStackPanel>
-            </GroupBox>
+            <!-- ============================ Mode and colour ============================ -->
+            <controls:SettingsGroup Header="{x:Static resx:Strings.Appearance_Group_Mode}">
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Contrast}"
+                                       Header="{x:Static resx:Strings.Settings_FlyoutTheme}"
+                                       Description="{x:Static resx:Strings.Appearance_FlyoutTheme_Description}">
+                    <ComboBox Style="{StaticResource SettingsCardComboBoxStyle}"
+                              ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
+                              ItemsSource="{toolkit:EnumValues Type=ui:ElementTheme}"
+                              SelectedItem="{Binding UIManager.FlyoutTheme}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Settings}"
+                                       Header="{x:Static resx:Strings.Settings_AppTheme}"
+                                       Description="{x:Static resx:Strings.Appearance_AppTheme_Description}">
+                    <ComboBox Style="{StaticResource SettingsCardComboBoxStyle}"
+                              ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
+                              ItemsSource="{toolkit:EnumValues Type=ui:ElementTheme}"
+                              SelectedItem="{Binding UIManager.AppTheme}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Color}"
+                                       Header="{x:Static resx:Strings.Settings_UseSystemAccentColor}"
+                                       Description="{x:Static resx:Strings.Appearance_SystemAccent_Description}">
+                    <controls:CardToggle IsOn="{Binding UIManager.UseSystemAccentColor, Mode=TwoWay}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Personalization}" ContentPlacement="Below"
+                                       Header="{x:Static resx:Strings.Settings_FlyoutAccentColor}"
+                                       Description="{x:Static resx:Strings.Appearance_Accent_Description}"
+                                       Visibility="{Binding UIManager.UseSystemAccentColor, Converter={StaticResource InvertBooleanToVisibilityConverter}}">
+                    <controls:ColorSelector SelectedColor="{Binding UIManager.FlyoutAccentColor, Mode=TwoWay}" />
+                </controls:SettingsCard>
+            </controls:SettingsGroup>
+
+            <!-- ============================ Glass and shape ============================ -->
+            <controls:SettingsGroup Header="{x:Static resx:Strings.Appearance_Group_Surface}">
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Glass}"
+                                       Header="{x:Static resx:Strings.Settings_FlyoutBackgroundOpacity}"
+                                       Description="{x:Static resx:Strings.Appearance_Opacity_Description}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0"
+                                   Foreground="{DynamicResource SettingsPrimaryTextBrush}"
+                                   Text="{Binding Path=UIManager.FlyoutBackgroundOpacity, StringFormat={}{0:#0}%}" />
+                        <Slider Minimum="0" Maximum="100" Width="200" VerticalAlignment="Center"
+                                IsMoveToPointEnabled="True" AutoToolTipPlacement="TopLeft"
+                                AutomationProperties.Name="{x:Static resx:Strings.Settings_FlyoutBackgroundOpacity}"
+                                Value="{Binding UIManager.FlyoutBackgroundOpacity}" />
+                    </StackPanel>
+                </controls:SettingsCard>
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Rounded}"
+                                       Header="{x:Static resx:Strings.Settings_FlyoutCornerRadius}"
+                                       Description="{x:Static resx:Strings.Appearance_Corner_Description}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0"
+                                   Foreground="{DynamicResource SettingsPrimaryTextBrush}"
+                                   Text="{Binding Path=UIManager.FlyoutCornerRadius, StringFormat={}{0:#0}}" />
+                        <Slider Minimum="0" Maximum="24" Width="200" VerticalAlignment="Center"
+                                IsMoveToPointEnabled="True" AutoToolTipPlacement="TopLeft"
+                                AutomationProperties.Name="{x:Static resx:Strings.Settings_FlyoutCornerRadius}"
+                                Value="{Binding UIManager.FlyoutCornerRadius}" />
+                    </StackPanel>
+                </controls:SettingsCard>
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Glass}"
+                                       Header="{x:Static resx:Strings.Settings_FlyoutGlassEffect}"
+                                       Description="{x:Static resx:Strings.Settings_FlyoutGlassEffectDescription}"
+                                       Visibility="{Binding UIManager.IsGlassEffectSupported, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <controls:CardToggle IsOn="{Binding UIManager.FlyoutGlassEffectEnabled}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Animation}"
+                                       Header="{x:Static resx:Strings.Settings_FlyoutAnimationEnabled}"
+                                       Description="{x:Static resx:Strings.Appearance_Animation_Description}">
+                    <controls:CardToggle IsOn="{Binding UIManager.FlyoutAnimationEnabled}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.TopBar}"
+                                       Header="{x:Static resx:Strings.Settings_TopBarVisibility}"
+                                       Description="{x:Static resx:Strings.Appearance_TopBar_Description}">
+                    <ComboBox Style="{StaticResource SettingsCardComboBoxStyle}"
+                              ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
+                              ItemsSource="{toolkit:EnumValues Type=localui:TopBarVisibility}"
+                              SelectedItem="{Binding UIManager.TopBarVisibility}" />
+                </controls:SettingsCard>
+            </controls:SettingsGroup>
+
+            <!-- ============================ Notification area ============================ -->
+            <controls:SettingsGroup Header="{x:Static resx:Strings.Appearance_Group_Tray}">
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Taskbar}"
+                                       Header="{x:Static resx:Strings.Settings_TrayIconEnabled}"
+                                       Description="{x:Static resx:Strings.Appearance_Tray_Description}">
+                    <controls:CardToggle IsOn="{Binding UIManager.TrayIconEnabled}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Color}"
+                                       Header="{x:Static resx:Strings.Settings_UseColoredTrayIcon}"
+                                       Description="{x:Static resx:Strings.Appearance_ColoredTray_Description}"
+                                       Visibility="{Binding UIManager.TrayIconEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <controls:CardToggle IsOn="{Binding UIManager.UseColoredTrayIcon}" />
+                </controls:SettingsCard>
+            </controls:SettingsGroup>
+
+            <!-- ================================ Timing ================================ -->
+            <controls:SettingsGroup Header="{x:Static resx:Strings.Appearance_Group_Timing}">
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Stopwatch}"
+                                       Header="{x:Static resx:Strings.Settings_FlyoutTimeout}"
+                                       Description="{Binding Source={x:Static helpers:DefaultValuesStore.RecommendedFlyoutTimeout},
+                                           Converter={StaticResource StringFormatConverter},
+                                           ConverterParameter={x:Static resx:Strings.Appearance_Timeout_DescriptionFormat}}">
+                    <ui:NumberBox Style="{StaticResource SettingsCardNumberBoxStyle}" Minimum="100"
+                                  SmallChange="50" LargeChange="100" Value="{Binding UIManager.FlyoutTimeout}" />
+                </controls:SettingsCard>
+            </controls:SettingsGroup>
         </StackPanel>
     </controls:ScrollViewerEx>
 </Page>

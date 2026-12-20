@@ -121,7 +121,7 @@
     <value>About</value>
   </data>
   <data name="About.AppDescription" xml:space="preserve">
-    <value>This app is designed to be a modern Fluent Design replacement for the old metro themed flyouts present in Windows since Windows 8.</value>
+    <value>Beautiful flyouts for volume, media and brightness, and private voice typing that runs on your PC's NPU.</value>
   </data>
   <data name="About.Contributors" xml:space="preserve">
     <value>Contributors</value>
@@ -135,14 +135,23 @@
   <data name="About.GitHub" xml:space="preserve">
     <value>GitHub repository</value>
   </data>
+  <data name="About.LicenseHeader" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="About.Links" xml:space="preserve">
+    <value>Links</value>
+  </data>
   <data name="About.OpenNewIssue" xml:space="preserve">
     <value>Open a new issue</value>
   </data>
-  <data name="About.RateAndReview" xml:space="preserve">
-    <value>Rate and Review on Microsoft Store</value>
-  </data>
   <data name="About.Version" xml:space="preserve">
     <value>Version : </value>
+  </data>
+  <data name="About.VersionFormat" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Airplane.Enable.Description" xml:space="preserve">
+    <value>Shows whether airplane mode is on when you press the airplane mode key</value>
   </data>
   <data name="AirplaneMode.NotAvailable" xml:space="preserve">
     <value>Airplane mode is not available :(</value>
@@ -155,6 +164,78 @@
   </data>
   <data name="Align" xml:space="preserve">
     <value>Align to default position</value>
+  </data>
+  <data name="Appearance.Accent.Description" xml:space="preserve">
+    <value>Colours the sliders, switches and highlights in the flyouts and in this window</value>
+  </data>
+  <data name="Appearance.Animation.Description" xml:space="preserve">
+    <value>Fade flyouts in and out instead of popping them up</value>
+  </data>
+  <data name="Appearance.AppTheme.Description" xml:space="preserve">
+    <value>Light or dark for this settings window</value>
+  </data>
+  <data name="Appearance.ColoredTray.Description" xml:space="preserve">
+    <value>Show the full-colour Aurelia icon instead of one that matches the taskbar</value>
+  </data>
+  <data name="Appearance.Corner.Description" xml:space="preserve">
+    <value>From square corners to soft, rounded ones</value>
+  </data>
+  <data name="Appearance.FlyoutTheme.Description" xml:space="preserve">
+    <value>Light, dark, or follow your Windows setting</value>
+  </data>
+  <data name="Appearance.Group.Mode" xml:space="preserve">
+    <value>Mode and colour</value>
+  </data>
+  <data name="Appearance.Group.Surface" xml:space="preserve">
+    <value>Glass and shape</value>
+  </data>
+  <data name="Appearance.Group.Timing" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="Appearance.Group.Tray" xml:space="preserve">
+    <value>Notification area</value>
+  </data>
+  <data name="Appearance.Opacity.Description" xml:space="preserve">
+    <value>Lower lets more of the desktop show through the glass</value>
+  </data>
+  <data name="Appearance.SystemAccent.Description" xml:space="preserve">
+    <value>Use the accent colour from Windows settings instead of the theme's own</value>
+  </data>
+  <data name="Appearance.Timeout.DescriptionFormat" xml:space="preserve">
+    <value>How long a flyout stays on screen. Recommended: {0} ms</value>
+  </data>
+  <data name="Appearance.TopBar.Description" xml:space="preserve">
+    <value>The strip with the pin and close buttons at the top of a flyout</value>
+  </data>
+  <data name="Appearance.Tray.Description" xml:space="preserve">
+    <value>Quick access to settings and to exiting Aurelia</value>
+  </data>
+  <data name="Audio.Enable.Description" xml:space="preserve">
+    <value>Volume and media controls when you press a volume or media key</value>
+  </data>
+  <data name="Audio.MaxSessions.Description" xml:space="preserve">
+    <value>How many playing apps to list at once in the vertical layout</value>
+  </data>
+  <data name="Audio.MediaInVolume.Description" xml:space="preserve">
+    <value>Play, pause and skip right under the volume slider</value>
+  </data>
+  <data name="Audio.MediaInVolume.Header" xml:space="preserve">
+    <value>Show media controls in the volume flyout</value>
+  </data>
+  <data name="Audio.Orientation.Description" xml:space="preserve">
+    <value>How several playing apps are laid out</value>
+  </data>
+  <data name="Audio.Thumbnail.Description" xml:space="preserve">
+    <value>Which side the album art sits on</value>
+  </data>
+  <data name="Audio.ThumbnailBackground.Description" xml:space="preserve">
+    <value>Blurs the album art behind the media controls</value>
+  </data>
+  <data name="Audio.VolumeInMedia.Description" xml:space="preserve">
+    <value>Change the volume from the media flyout as well</value>
+  </data>
+  <data name="Audio.VolumeInMedia.Header" xml:space="preserve">
+    <value>Show volume in the media flyout</value>
   </data>
   <data name="AudioFlyoutHelper.MaxVerticalSessionControlsCount" xml:space="preserve">
     <value>Number of sessions to show</value>
@@ -176,6 +257,24 @@
   </data>
   <data name="AudioFlyoutHelper.UseThumbnailAsBackground" xml:space="preserve">
     <value>Use media's thumbnail as media control's background</value>
+  </data>
+  <data name="Brightness.Asus.Note" xml:space="preserve">
+    <value>On ASUS dual-screen laptops, ScreenXpert keeps the second screen in step.</value>
+  </data>
+  <data name="Brightness.Displays.Description" xml:space="preserve">
+    <value>One slider sets the brightness of every display Aurelia controls:</value>
+  </data>
+  <data name="Brightness.Displays.Header" xml:space="preserve">
+    <value>Brightness moves all your screens together</value>
+  </data>
+  <data name="Brightness.Enable.Description" xml:space="preserve">
+    <value>Shows a brightness slider when you press a brightness key</value>
+  </data>
+  <data name="Brightness.Group.Displays" xml:space="preserve">
+    <value>Displays</value>
+  </data>
+  <data name="Brightness.NoDisplays" xml:space="preserve">
+    <value>No displays with adjustable brightness were found.</value>
   </data>
   <data name="Close" xml:space="preserve">
     <value>Close</value>
@@ -216,8 +315,116 @@
   <data name="ExitItemDescription" xml:space="preserve">
     <value>Exit the app safely</value>
   </data>
+  <data name="FlyoutsOff.Button" xml:space="preserve">
+    <value>Turn on flyouts</value>
+  </data>
+  <data name="FlyoutsOff.Message" xml:space="preserve">
+    <value>Turn them on in General to use this module.</value>
+  </data>
+  <data name="FlyoutsOff.Title" xml:space="preserve">
+    <value>Flyouts are off</value>
+  </data>
+  <data name="General.BothOff.Message" xml:space="preserve">
+    <value>Aurelia has nothing to do while both are off. You can exit it until you need it again.</value>
+  </data>
+  <data name="General.BothOff.Title" xml:space="preserve">
+    <value>Flyouts and voice typing are both off</value>
+  </data>
+  <data name="General.Exit.Button" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="General.Exit.Description" xml:space="preserve">
+    <value>Closes Aurelia completely. Windows' own flyouts come back and voice typing stops.</value>
+  </data>
+  <data name="General.Exit.Header" xml:space="preserve">
+    <value>Exit Aurelia</value>
+  </data>
+  <data name="General.FlyoutKey.Aurelia" xml:space="preserve">
+    <value>Show Aurelia's flyout</value>
+  </data>
+  <data name="General.FlyoutKey.Description" xml:space="preserve">
+    <value>What appears when you press a volume, brightness or other flyout key</value>
+  </data>
+  <data name="General.FlyoutKey.Header" xml:space="preserve">
+    <value>When a flyout key is pressed</value>
+  </data>
+  <data name="General.FlyoutKey.None" xml:space="preserve">
+    <value>Show nothing</value>
+  </data>
+  <data name="General.FlyoutsTile.Footer" xml:space="preserve">
+    <value>Volume, media, brightness, airplane mode and lock keys</value>
+  </data>
+  <data name="General.FlyoutsTile.Off" xml:space="preserve">
+    <value>Off — Windows shows its own flyouts</value>
+  </data>
+  <data name="General.FlyoutsTile.On" xml:space="preserve">
+    <value>On — Aurelia's flyouts replace Windows'</value>
+  </data>
+  <data name="General.FlyoutsTile.Title" xml:space="preserve">
+    <value>Flyouts</value>
+  </data>
+  <data name="General.Independent" xml:space="preserve">
+    <value>Each feature works on its own — turn on either one, or both.</value>
+  </data>
+  <data name="General.Reset.Button" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="General.Reset.Description" xml:space="preserve">
+    <value>Puts every Aurelia setting back the way it was on first run</value>
+  </data>
+  <data name="General.Startup.Description" xml:space="preserve">
+    <value>Start Aurelia automatically when you sign in to Windows</value>
+  </data>
+  <data name="General.Tagline" xml:space="preserve">
+    <value>Glass flyouts and voice typing for Windows</value>
+  </data>
+  <data name="General.VoiceTile.Footer" xml:space="preserve">
+    <value>Speak, and it types for you — right on your PC's NPU</value>
+  </data>
   <data name="GeneralSettings" xml:space="preserve">
     <value>General</value>
+  </data>
+  <data name="Hotkey.Change" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Hotkey.NeedModifier" xml:space="preserve">
+    <value>Add Ctrl, Alt or Win — or use F13 to F24 on their own</value>
+  </data>
+  <data name="Hotkey.Prompt" xml:space="preserve">
+    <value>Press a new shortcut… Esc to cancel</value>
+  </data>
+  <data name="Hotkey.Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Hotkey.Unsupported" xml:space="preserve">
+    <value>That key can't be used in a shortcut</value>
+  </data>
+  <data name="Layout.Alignment.Description" xml:space="preserve">
+    <value>Which edge or corner of the screen flyouts appear at</value>
+  </data>
+  <data name="Layout.Display.Header" xml:space="preserve">
+    <value>Show flyouts on</value>
+  </data>
+  <data name="Layout.Expand.Description" xml:space="preserve">
+    <value>Which way a flyout grows when it has more to show</value>
+  </data>
+  <data name="Layout.Group.Arrangement" xml:space="preserve">
+    <value>Arrangement</value>
+  </data>
+  <data name="Layout.PlacementMode.Description" xml:space="preserve">
+    <value>Auto keeps flyouts aligned to an edge; manual puts them at an exact spot</value>
+  </data>
+  <data name="Layout.Position.Description" xml:space="preserve">
+    <value>Where flyouts appear, in pixels from the top-left of the display</value>
+  </data>
+  <data name="Layout.Stacking.Description" xml:space="preserve">
+    <value>The order of the cards inside a flyout</value>
+  </data>
+  <data name="LockKeys.Enable.Description" xml:space="preserve">
+    <value>Shows whether a lock key is on when you press it</value>
+  </data>
+  <data name="LockKeys.Group" xml:space="preserve">
+    <value>Keys</value>
   </data>
   <data name="LockKeysFlyoutHelper.CapsLock" xml:space="preserve">
     <value>Caps lock</value>
@@ -252,10 +459,10 @@
     <value>Pin TopBar</value>
   </data>
   <data name="RestoreDefaultItem" xml:space="preserve">
-    <value>Restore legacy flyout</value>
+    <value>Bring back Windows' flyouts</value>
   </data>
   <data name="RestoreDefaultItemDescription" xml:space="preserve">
-    <value>Restores the windows default flyout and safely quits this app</value>
+    <value>Gives Windows its own flyouts back and quits Aurelia</value>
   </data>
   <data name="SessionControl.MoreControls" xml:space="preserve">
     <value>More Controls</value>
@@ -341,9 +548,6 @@
   <data name="Settings.FlyoutGlassEffectDescription" xml:space="preserve">
     <value>Make the flyout translucent, with a light sheen and a glow</value>
   </data>
-  <data name="BrightnessControl.SyncDisplays" xml:space="preserve">
-    <value>Link brightness across displays</value>
-  </data>
   <data name="About.License" xml:space="preserve">
     <value>Aurelia is free software under the GNU Affero General Public License v3.0. It comes with absolutely no warranty. You are free to change it and share it, provided you pass on the same freedoms.</value>
   </data>
@@ -356,6 +560,15 @@
   <data name="About.ThirdPartyNotices" xml:space="preserve">
     <value>Third-party notices</value>
   </data>
+  <data name="Settings.Nav.Flyouts" xml:space="preserve">
+    <value>Flyouts</value>
+  </data>
+  <data name="Settings.Nav.Voice" xml:space="preserve">
+    <value>Voice</value>
+  </data>
+  <data name="Settings.Nav.VoiceTyping" xml:space="preserve">
+    <value>Voice typing</value>
+  </data>
   <data name="Settings.ThemePreset" xml:space="preserve">
     <value>Theme</value>
   </data>
@@ -364,6 +577,9 @@
   </data>
   <data name="Settings.FlyoutCornerRadius" xml:space="preserve">
     <value>Corner roundness</value>
+  </data>
+  <data name="Settings.TitleBar" xml:space="preserve">
+    <value>Aurelia Settings</value>
   </data>
   <data name="Settings.UseSystemAccentColor" xml:space="preserve">
     <value>Use the Windows accent colour</value>
@@ -532,5 +748,245 @@
   </data>
   <data name="Settings.VerticalAlignment" xml:space="preserve">
     <value>Vertical alignment</value>
+  </data>
+  <data name="Voice.Advanced.Description" xml:space="preserve">
+    <value>Python environment, models folder, logs and timing</value>
+  </data>
+  <data name="Voice.Advanced.Header" xml:space="preserve">
+    <value>Paths and troubleshooting</value>
+  </data>
+  <data name="Voice.Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="Voice.BrowseModelsTitle" xml:space="preserve">
+    <value>Choose the models folder</value>
+  </data>
+  <data name="Voice.BrowsePythonTitle" xml:space="preserve">
+    <value>Choose the Python environment folder</value>
+  </data>
+  <data name="Voice.DebugAudio.Description" xml:space="preserve">
+    <value>Keeps each phrase as a WAV file next to the logs. Leave this off normally.</value>
+  </data>
+  <data name="Voice.DebugAudio.Header" xml:space="preserve">
+    <value>Save recorded audio for debugging</value>
+  </data>
+  <data name="Voice.Device.Description" xml:space="preserve">
+    <value>NPU is the fastest and most power-efficient. GPU and CPU work on any PC.</value>
+  </data>
+  <data name="Voice.Device.Header" xml:space="preserve">
+    <value>Run the model on</value>
+  </data>
+  <data name="Voice.FixCaps.Description" xml:space="preserve">
+    <value>Lowercases the first word of a phrase that carries on a sentence you already started</value>
+  </data>
+  <data name="Voice.FixCaps.Header" xml:space="preserve">
+    <value>Fix capitals mid-sentence</value>
+  </data>
+  <data name="Voice.Group.Advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="Voice.Group.Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Voice.Group.Overlay" xml:space="preserve">
+    <value>Overlay</value>
+  </data>
+  <data name="Voice.Group.Shortcut" xml:space="preserve">
+    <value>Shortcut</value>
+  </data>
+  <data name="Voice.Group.Speech" xml:space="preserve">
+    <value>Speech</value>
+  </data>
+  <data name="Voice.Group.Typing" xml:space="preserve">
+    <value>Typing</value>
+  </data>
+  <data name="Voice.Hero.OffHint" xml:space="preserve">
+    <value>Turn on to dictate into any app with a shortcut. Nothing runs while it's off.</value>
+  </data>
+  <data name="Voice.HostError.Title" xml:space="preserve">
+    <value>Aurelia Voice stopped</value>
+  </data>
+  <data name="Voice.Hotkey.Description" xml:space="preserve">
+    <value>Press it to start talking, and again to stop</value>
+  </data>
+  <data name="Voice.Hotkey.Header" xml:space="preserve">
+    <value>Dictation shortcut</value>
+  </data>
+  <data name="Voice.Hotkey.OfficeNote" xml:space="preserve">
+    <value>Ctrl + Alt + V is Paste Special in Microsoft Office.</value>
+  </data>
+  <data name="Voice.IdleUnload.Description" xml:space="preserve">
+    <value>Frees memory when you're not dictating. 0 keeps the model loaded.</value>
+  </data>
+  <data name="Voice.IdleUnload.Header" xml:space="preserve">
+    <value>Unload the model after (idle minutes)</value>
+  </data>
+  <data name="Voice.Language.Description" xml:space="preserve">
+    <value>The language you speak. Detecting it automatically is a little slower.</value>
+  </data>
+  <data name="Voice.Language.Header" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Voice.LatencyFormat" xml:space="preserve">
+    <value>~{0} ms per pass</value>
+  </data>
+  <data name="Voice.LeadingSpace.Description" xml:space="preserve">
+    <value>So dictated text doesn't run into what's already there</value>
+  </data>
+  <data name="Voice.LeadingSpace.Header" xml:space="preserve">
+    <value>Add a space before each phrase</value>
+  </data>
+  <data name="Voice.Logs.Button" xml:space="preserve">
+    <value>Open logs</value>
+  </data>
+  <data name="Voice.Logs.Description" xml:space="preserve">
+    <value>The folder with Aurelia Voice's log files</value>
+  </data>
+  <data name="Voice.Logs.Header" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Voice.Microphone.Description" xml:space="preserve">
+    <value>Which input to listen to</value>
+  </data>
+  <data name="Voice.Microphone.Header" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="Voice.Model.Description" xml:space="preserve">
+    <value>Larger models are more accurate but slower to load</value>
+  </data>
+  <data name="Voice.Model.Header" xml:space="preserve">
+    <value>Speech model</value>
+  </data>
+  <data name="Voice.ModelError.Title" xml:space="preserve">
+    <value>The speech model didn't load</value>
+  </data>
+  <data name="Voice.ModelsRoot.Description" xml:space="preserve">
+    <value>Where speech models are kept. Each model is a folder inside it.</value>
+  </data>
+  <data name="Voice.ModelsRoot.Header" xml:space="preserve">
+    <value>Models folder</value>
+  </data>
+  <data name="Voice.MsFormat" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Voice.OrPress" xml:space="preserve">
+    <value>or press</value>
+  </data>
+  <data name="Voice.PartialInterval.Description" xml:space="preserve">
+    <value>How often the overlay refreshes the words it has heard so far</value>
+  </data>
+  <data name="Voice.PartialInterval.Header" xml:space="preserve">
+    <value>Live preview interval (ms)</value>
+  </data>
+  <data name="Voice.PythonPath.Description" xml:space="preserve">
+    <value>The Python virtual environment (venv) Aurelia Voice runs in</value>
+  </data>
+  <data name="Voice.PythonPath.Header" xml:space="preserve">
+    <value>Python environment</value>
+  </data>
+  <data name="Voice.Restart" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="Voice.RestartHost.Description" xml:space="preserve">
+    <value>Stops and relaunches the voice process</value>
+  </data>
+  <data name="Voice.RestartHost.Header" xml:space="preserve">
+    <value>Restart Aurelia Voice</value>
+  </data>
+  <data name="Voice.Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Voice.Setup.Button" xml:space="preserve">
+    <value>Run setup</value>
+  </data>
+  <data name="Voice.Setup.Message" xml:space="preserve">
+    <value>Aurelia Voice needs a one-time setup: Python packages and a speech model, about 400 MB.</value>
+  </data>
+  <data name="Voice.Setup.Title" xml:space="preserve">
+    <value>One-time setup</value>
+  </data>
+  <data name="Voice.Silence.Description" xml:space="preserve">
+    <value>How long a pause ends a phrase</value>
+  </data>
+  <data name="Voice.Silence.Header" xml:space="preserve">
+    <value>End of phrase</value>
+  </data>
+  <data name="Voice.Splash.Description" xml:space="preserve">
+    <value>When off, the model loads quietly and you get a "Ready" notification instead</value>
+  </data>
+  <data name="Voice.Splash.Header" xml:space="preserve">
+    <value>Show the loading screen at startup</value>
+  </data>
+  <data name="Voice.StartDictation" xml:space="preserve">
+    <value>Start dictation</value>
+  </data>
+  <data name="Voice.Status.Failed" xml:space="preserve">
+    <value>Stopped after repeated errors</value>
+  </data>
+  <data name="Voice.Status.Listening" xml:space="preserve">
+    <value>Listening…</value>
+  </data>
+  <data name="Voice.Status.Loading" xml:space="preserve">
+    <value>Loading model…</value>
+  </data>
+  <data name="Voice.Status.NotInstalled" xml:space="preserve">
+    <value>Needs a one-time setup</value>
+  </data>
+  <data name="Voice.Status.Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Voice.Status.Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Voice.Status.Restarting" xml:space="preserve">
+    <value>Restarting after a problem…</value>
+  </data>
+  <data name="Voice.Status.Starting" xml:space="preserve">
+    <value>Starting…</value>
+  </data>
+  <data name="Voice.Status.Unloaded" xml:space="preserve">
+    <value>Model unloaded — loads on next use</value>
+  </data>
+  <data name="Voice.StopDictation" xml:space="preserve">
+    <value>Stop dictation</value>
+  </data>
+  <data name="Voice.Theme.Auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Voice.Theme.AutoHint" xml:space="preserve">
+    <value>Follows Aurelia</value>
+  </data>
+  <data name="Voice.Theme.Description" xml:space="preserve">
+    <value>The look of the dictation overlay and its tray icon</value>
+  </data>
+  <data name="Voice.Theme.Header" xml:space="preserve">
+    <value>Overlay theme</value>
+  </data>
+  <data name="Voice.Theme.Ice" xml:space="preserve">
+    <value>Ice</value>
+  </data>
+  <data name="Voice.Theme.IceHint" xml:space="preserve">
+    <value>Navy glass, ice blue</value>
+  </data>
+  <data name="Voice.Theme.Jellyfish" xml:space="preserve">
+    <value>Jellyfish</value>
+  </data>
+  <data name="Voice.Theme.JellyfishHint" xml:space="preserve">
+    <value>Deep sea, aqua</value>
+  </data>
+  <data name="Voice.Tile.Off" xml:space="preserve">
+    <value>Off — nothing runs until you turn it on</value>
+  </data>
+  <data name="Voice.Tile.ReadyFormat" xml:space="preserve">
+    <value>Ready on {0} · {1}</value>
+  </data>
+  <data name="Voice.Tile.UnloadedFormat" xml:space="preserve">
+    <value>Ready · loads on first use · {0}</value>
+  </data>
+  <data name="Voice.TypeDelay.Description" xml:space="preserve">
+    <value>Advanced. Pause between typed characters — raise it if an app drops letters.</value>
+  </data>
+  <data name="Voice.TypeDelay.Header" xml:space="preserve">
+    <value>Typing delay (ms)</value>
   </data>
 </root>

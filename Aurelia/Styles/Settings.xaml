@@ -1,0 +1,163 @@
+<!--
+    App-level resources for the settings window: converters, text styles and keyed styles for
+    standard controls (swatch tiles, nested cards). The custom controls' own looks are in
+    SettingsControls.xaml; the colours both use are in SettingsTheme.xaml.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.modernwpf.com/2019"
+    xmlns:controls="clr-namespace:Aurelia.Controls"
+    xmlns:converters="clr-namespace:Aurelia.Converters">
+
+    <!-- ================================ Converters ================================ -->
+    <converters:EqualsConverter x:Key="EqualsConverter" />
+    <converters:EqualsToVisibilityConverter x:Key="EqualsToVisibilityConverter" />
+    <converters:EqualsToVisibilityConverter x:Key="NotEqualsToVisibilityConverter" Invert="True" />
+    <converters:MultiEqualsConverter x:Key="MultiEqualsConverter" />
+    <converters:AllBooleansToVisibilityConverter x:Key="AllFalseToVisibilityConverter" />
+    <converters:NullOrEmptyToVisibilityConverter x:Key="NullOrEmptyToVisibilityConverter" />
+    <converters:NullOrEmptyToVisibilityConverter x:Key="NullOrEmptyToVisibleConverter" Invert="True" />
+    <converters:StringFormatConverter x:Key="StringFormatConverter" />
+    <converters:NullToEmptyStringConverter x:Key="NullToEmptyStringConverter" />
+    <converters:IgnoreNullConverter x:Key="IgnoreNullConverter" />
+    <converters:DefaultFirstOptionsConverter x:Key="DefaultFirstOptionsConverter" />
+    <converters:EnsureSelectionInListConverter x:Key="EnsureSelectionInListConverter" />
+    <converters:PresetPreviewConverter x:Key="PresetPreviewConverter" />
+    <converters:HotkeyLabelsConverter x:Key="HotkeyLabelsConverter" />
+    <converters:VoiceStatusTextConverter x:Key="VoiceStatusTextConverter" />
+    <converters:VoiceStatusKindConverter x:Key="VoiceStatusKindConverter" />
+    <converters:VoiceTileStatusConverter x:Key="VoiceTileStatusConverter" />
+    <converters:VoiceDetailTextConverter x:Key="VoiceDetailTextConverter" />
+
+    <!-- ================================ Text styles ================================ -->
+    <Style x:Key="SettingsPageTitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource SettingsDisplayFontFamily}" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource SettingsPrimaryTextBrush}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="SettingsSubtitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource SettingsDisplayFontFamily}" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource SettingsPrimaryTextBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="SettingsBodyTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource SettingsPrimaryTextBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="SettingsCaptionTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource SettingsSecondaryTextBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- The scrolling, width-capped column every settings page sits in. -->
+    <Style x:Key="SettingsPageContentStyle" TargetType="StackPanel">
+        <!-- The top 16 px sit under the frame's fade, so content starts just below it. -->
+        <Setter Property="Margin" Value="36,16,36,40" />
+        <Setter Property="MaxWidth" Value="1000" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- ============================== Card variants ============================== -->
+
+    <!-- Cards inside a SettingsExpander: flat, divided by hairlines, text aligned with the header's. -->
+    <Style x:Key="SettingsNestedCardStyle" TargetType="controls:SettingsCard">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SettingsDividerBrush}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Padding" Value="56,10,16,10" />
+        <Setter Property="MinHeight" Value="56" />
+    </Style>
+
+    <!-- Width of pickers and number boxes on the right side of a card. -->
+    <Style x:Key="SettingsCardComboBoxStyle" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Setter Property="MinWidth" Value="200" />
+        <Setter Property="MaxWidth" Value="320" />
+    </Style>
+
+    <Style x:Key="SettingsCardNumberBoxStyle" TargetType="ui:NumberBox">
+        <Setter Property="Width" Value="160" />
+        <Setter Property="SpinButtonPlacementMode" Value="Inline" />
+    </Style>
+
+    <!-- ================================ Tiles ================================ -->
+    <Style x:Key="SettingsTileFocusVisual">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Margin="-3" CornerRadius="13" BorderThickness="2"
+                            BorderBrush="{DynamicResource SystemControlFocusVisualPrimaryBrush}">
+                        <Border CornerRadius="11" BorderThickness="1"
+                                BorderBrush="{DynamicResource SystemControlFocusVisualSecondaryBrush}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        A selectable picture tile: theme presets and overlay themes. The selected one gets an accent
+        ring and a check badge in its top-right corner.
+    -->
+    <Style x:Key="SettingsTileRadioButtonStyle" TargetType="RadioButton">
+        <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SettingsPrimaryTextBrush}" />
+        <Setter Property="Padding" Value="6,6,6,8" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource SettingsTileFocusVisual}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Chrome" CornerRadius="10" BorderThickness="1"
+                                Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" />
+                        <Border x:Name="Hover" CornerRadius="10" Opacity="0"
+                                Background="{DynamicResource SettingsCardHoverOverlayBrush}" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                        <Border x:Name="Ring" CornerRadius="10" BorderThickness="2" Opacity="0" IsHitTestVisible="False"
+                                BorderBrush="{DynamicResource SystemControlHighlightAccentBrush}" />
+                        <Border x:Name="Check" Width="20" Height="20" CornerRadius="10" Opacity="0"
+                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,11,11,0"
+                                Background="{DynamicResource SettingsAccentFillBrush}" IsHitTestVisible="False">
+                            <ui:FontIcon Glyph="&#xE73E;" FontSize="10" FontWeight="Bold"
+                                         Foreground="{DynamicResource SettingsTextOnAccentBrush}" />
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Hover" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Hover" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Ring" Property="Opacity" Value="1" />
+                            <Setter TargetName="Check" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- A slim accent button for actions inside cards. -->
+    <Style x:Key="SettingsCardButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="MinWidth" Value="96" />
+    </Style>
+</ResourceDictionary>

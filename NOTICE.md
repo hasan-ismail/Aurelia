@@ -79,7 +79,7 @@ SOFTWARE.
 
 **Source :** https://github.com/TsudaKageyu/IconExtractor
 
-Used for extracting icons from libraries such as `*.exe` and `*.dll` in [SourceDesktopAppInfo](Aurelia.Core/Media/Source/SourceDesktopAppInfo.cs).
+Used for extracting icons from libraries such as `*.exe` and `*.dll` in [SourceDesktopAppInfo](Aurelia.Core/AppInformation/SourceDesktopAppInfo.cs).
 
 **Usage :** Aurelia.Core/Utilities/IconExtractor.cs
 
@@ -137,3 +137,123 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Aurelia: other borrowed code
+
+### Kinnara's ModernWpf (samples)
+
+**Source :** https://github.com/Kinnara/ModernWpf
+
+**Usage :** Aurelia/Controls/CrossFadeContentControl.cs (the full MIT notice is also kept in the file)
+
+MIT License
+
+Copyright (c) 2019 Yimeng Wu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### Microsoft PowerToys
+
+**Source :** https://github.com/microsoft/PowerToys
+
+**Usage :** the full-screen window detection in Aurelia.Core/Interop/NativeMethods.cs
+
+MIT License
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### Google Project Zero's sandbox-attacksurface-analysis-tools
+
+**Source :** https://github.com/googleprojectzero/sandbox-attacksurface-analysis-tools
+
+**Usage :** `SafeHGlobalBuffer` in Aurelia.Core/Interop/Wnf.cs, written by James Forshaw
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
+in compliance with the License. You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in
+writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific
+language governing permissions and limitations under the License.
+
+---
+
+## Aurelia Voice (voice typing)
+
+Aurelia Voice is part of Aurelia and is licensed under the AGPL-3.0 like the rest of it.
+
+### Bundled: Silero VAD
+
+**Source :** https://github.com/snakers4/silero-vad (v6.3)
+
+**Usage :** `voice\npu_dictate\assets\silero_vad.onnx`, the voice activity detector
+
+MIT License
+
+Copyright (c) 2020-present Silero Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### Installed by the voice setup, not bundled
+
+`npu-dictate\tools\setup.ps1` downloads these into a separate Python environment when you run it;
+they are not part of Aurelia's installer. Each keeps its own licence:
+
+| Component | Licence |
+|---|---|
+| OpenVINO, OpenVINO GenAI, OpenVINO Tokenizers (Intel) | Apache-2.0 |
+| Whisper speech models (OpenAI), as converted by Intel (`OpenVINO/whisper-*-ov`) | Apache-2.0 (as published on Hugging Face) |
+| PySide6-Essentials (Qt for Python) | LGPL-3.0-only (or GPL-2.0 / GPL-3.0) |
+| ONNX Runtime | MIT |
+| sounddevice (with PortAudio) | MIT |
+| NumPy | BSD-3-Clause and others |
+| python-soxr (libsoxr) | LGPL-2.1-or-later |

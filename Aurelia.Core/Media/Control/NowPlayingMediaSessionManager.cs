@@ -1,4 +1,3 @@
-﻿using Aurelia.Core.Threading;
 using Aurelia.Core.Utilities;
 using NPSMLib;
 using System;
@@ -51,10 +50,25 @@ namespace Aurelia.Core.Media.Control
             await NPSessionsChangedUI(e);
         }
 
-        private async UiTask NPSessionsChangedUI(NowPlayingSessionManagerEventArgs e)
+        /// <summary>
+        /// Runs <paramref name="action"/> on the UI thread: inline when already there, otherwise
+        /// through the dispatcher. MediaSessions is bound to the UI, so it is only touched there.
+        /// </summary>
+        private static Task OnUiThread(Action action)
         {
-            OnSessionsChanged(e.NowPlayingSessionInfo, e.NotificationType);
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+
+            if (dispatcher == null || dispatcher.CheckAccess())
+            {
+                action();
+                return Task.CompletedTask;
+            }
+
+            return dispatcher.InvokeAsync(action).Task;
         }
+
+        private Task NPSessionsChangedUI(NowPlayingSessionManagerEventArgs e) =>
+            OnUiThread(() => OnSessionsChanged(e.NowPlayingSessionInfo, e.NotificationType));
 
         private void OnSessionsChanged(NowPlayingSessionInfo nowPlayingSessionInfo, NowPlayingSessionManagerNotificationType notificationType)
         {
@@ -109,7 +123,7 @@ namespace Aurelia.Core.Media.Control
             }
         }
 
-        private async UiTask ClearSessions()
+        private Task ClearSessions() => OnUiThread(() =>
         {
             foreach (var session in MediaSessions)
             {
@@ -119,11 +133,16 @@ namespace Aurelia.Core.Media.Control
             MediaSessions.Clear();
 
             RaiseMediaSessionsChanged();
-        }
+        });
 
-        private async UiTask LoadSessions()
+        private Task LoadSessions() => OnUiThread(() =>
         {
-            await ClearSessions();
+            foreach (var session in MediaSessions)
+            {
+                session.Disconnect();
+            }
+
+            MediaSessions.Clear();
 
             if (NPSessionManager != null)
             {
@@ -136,7 +155,7 @@ namespace Aurelia.Core.Media.Control
             }
 
             RaiseMediaSessionsChanged();
-        }
+        });
 
         public override async void OnDisabled()
         {

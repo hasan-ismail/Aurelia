@@ -1,0 +1,543 @@
+<Page x:Class="Aurelia.Navigation.VoiceTypingModulePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:Aurelia" xmlns:ui="http://schemas.modernwpf.com/2019"
+      xmlns:controls="clr-namespace:Aurelia.Controls"
+      xmlns:voice="clr-namespace:Aurelia.Voice"
+      xmlns:utils="clr-namespace:Aurelia.Utilities"
+      xmlns:resx="clr-namespace:Aurelia.Properties"
+      mc:Ignorable="d"
+      d:DesignHeight="900" d:DesignWidth="800" DataContext="{x:Static local:FlyoutHandler.Instance}">
+    <Page.Resources>
+        <!-- The overlay's two palettes (SPEC §5.8 / §11.4), for the theme swatches. -->
+        <LinearGradientBrush x:Key="IceSwatchBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF12304F" Offset="0" />
+            <GradientStop Color="#FF0B1E33" Offset="1" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="IceAccentBrush" Color="#FF7FD4FF" />
+        <SolidColorBrush x:Key="AquaAccentBrush" Color="#FF45D8F2" />
+        <Color x:Key="AquaAccentColor">#FF45D8F2</Color>
+        <Geometry x:Key="SnowflakeGeometry">M8,0 L8,16 M1.1,4 L14.9,12 M1.1,12 L14.9,4 M5.6,1.4 L8,3.2 L10.4,1.4 M5.6,14.6 L8,12.8 L10.4,14.6</Geometry>
+
+        <!-- Hero text: white on the deep-sea banner, theme colours on the plain one. -->
+        <Style x:Key="HeroTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SettingsPrimaryTextBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding UIManager.FlyoutJellyfishEnabled}" Value="True">
+                    <Setter Property="Foreground" Value="White" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="HeroSubTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SettingsSecondaryTextBrush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding UIManager.FlyoutJellyfishEnabled}" Value="True">
+                    <Setter Property="Foreground" Value="#CCFFFFFF" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="HeroContentStyle" TargetType="Grid">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding UIManager.FlyoutJellyfishEnabled}" Value="True">
+                    <Setter Property="ui:ThemeManager.RequestedTheme" Value="Dark" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="HeroToggleStyle" TargetType="controls:CardToggle">
+            <Setter Property="Foreground" Value="{DynamicResource SettingsPrimaryTextBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding UIManager.FlyoutJellyfishEnabled}" Value="True">
+                    <Setter Property="Foreground" Value="White" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- The microphone badge lights up in the accent while voice typing is on. -->
+        <Style x:Key="BadgeStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource SettingsSubtleFillBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding VoiceTyping.IsEnabled}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource SettingsAccentFillBrush}" />
+                    <Setter Property="BorderBrush" Value="Transparent" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="BadgeGlyphStyle" TargetType="ui:FontIcon">
+            <Setter Property="Foreground" Value="{DynamicResource SettingsSecondaryTextBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding VoiceTyping.IsEnabled}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource SettingsTextOnAccentBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- A miniature of the dictation overlay: a pill with a level meter. -->
+        <DataTemplate x:Key="LevelBars">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Rectangle Width="3" Height="6" RadiusX="1.5" RadiusY="1.5" Margin="1,0" Fill="{Binding}" />
+                <Rectangle Width="3" Height="11" RadiusX="1.5" RadiusY="1.5" Margin="1,0" Fill="{Binding}" />
+                <Rectangle Width="3" Height="8" RadiusX="1.5" RadiusY="1.5" Margin="1,0" Fill="{Binding}" />
+                <Rectangle Width="3" Height="13" RadiusX="1.5" RadiusY="1.5" Margin="1,0" Fill="{Binding}" />
+                <Rectangle Width="3" Height="7" RadiusX="1.5" RadiusY="1.5" Margin="1,0" Fill="{Binding}" />
+            </StackPanel>
+        </DataTemplate>
+    </Page.Resources>
+
+    <controls:ScrollViewerEx VerticalScrollBarVisibility="Auto">
+        <StackPanel Style="{StaticResource SettingsPageContentStyle}">
+
+            <!-- ============================ Status hero ============================ -->
+            <Grid x:Name="StatusHero" Margin="0,0,0,16" controls:RoundedClip.Radius="12">
+                <Border Background="{DynamicResource SettingsHeroBaseBrush}" />
+                <Border Background="{DynamicResource SystemControlHighlightAccentBrush}"
+                        Opacity="{DynamicResource SettingsHeroAccentOpacity}">
+                    <Border.OpacityMask>
+                        <LinearGradientBrush StartPoint="1,0" EndPoint="0,1">
+                            <GradientStop Color="#CC000000" Offset="0" />
+                            <GradientStop Color="#33000000" Offset="0.5" />
+                            <GradientStop Color="#00000000" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.OpacityMask>
+                </Border>
+                <Grid Visibility="{Binding UIManager.FlyoutJellyfishEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Border Background="{StaticResource SettingsDeepSeaBrush}" />
+                    <Border Background="{StaticResource SettingsDeepSeaGlowBrush}" />
+                    <controls:JellyfishLayer Count="6" Tint="{Binding UIManager.FlyoutAccentColor}">
+                        <controls:JellyfishLayer.OpacityMask>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#08000000" Offset="0" />
+                                <GradientStop Color="#26000000" Offset="0.35" />
+                                <GradientStop Color="#FF000000" Offset="0.7" />
+                            </LinearGradientBrush>
+                        </controls:JellyfishLayer.OpacityMask>
+                    </controls:JellyfishLayer>
+                </Grid>
+                <Border BorderThickness="1" CornerRadius="12" BorderBrush="{DynamicResource SettingsCardBorderBrush}" />
+
+                <Grid Margin="24,22,24,22" Style="{StaticResource HeroContentStyle}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border Width="56" Height="56" CornerRadius="16" BorderThickness="1" VerticalAlignment="Top"
+                            Style="{StaticResource BadgeStyle}">
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Microphone}" FontSize="26"
+                                     Style="{StaticResource BadgeGlyphStyle}" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="18,2,12,0" VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static resx:Strings.Settings_Nav_VoiceTyping}" FontSize="20" FontWeight="SemiBold"
+                                   FontFamily="{DynamicResource SettingsDisplayFontFamily}" TextWrapping="Wrap"
+                                   Style="{StaticResource HeroTextStyle}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <controls:StatusDot VerticalAlignment="Center" Margin="1,1,9,0">
+                                <controls:StatusDot.Status>
+                                    <MultiBinding Converter="{StaticResource VoiceStatusKindConverter}">
+                                        <Binding Path="VoiceTyping.IsEnabled" />
+                                        <Binding Path="VoiceTyping.HostState" />
+                                        <Binding Path="VoiceTyping.ModelState" />
+                                        <Binding Path="VoiceTyping.IsDictating" />
+                                    </MultiBinding>
+                                </controls:StatusDot.Status>
+                            </controls:StatusDot>
+                            <TextBlock FontSize="14" VerticalAlignment="Center" TextWrapping="Wrap"
+                                       Style="{StaticResource HeroTextStyle}">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource VoiceStatusTextConverter}">
+                                        <Binding Path="VoiceTyping.IsEnabled" />
+                                        <Binding Path="VoiceTyping.HostState" />
+                                        <Binding Path="VoiceTyping.ModelState" />
+                                        <Binding Path="VoiceTyping.IsDictating" />
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </StackPanel>
+                        <TextBlock Margin="0,4,0,0" Style="{StaticResource HeroSubTextStyle}"
+                                   Visibility="{Binding VoiceTyping.HostState, Converter={StaticResource EqualsToVisibilityConverter}, ConverterParameter=Running}">
+                            <TextBlock.Text>
+                                <MultiBinding Converter="{StaticResource VoiceDetailTextConverter}">
+                                    <Binding Path="VoiceTyping.ModelName" />
+                                    <Binding Path="VoiceTyping.Device" />
+                                    <Binding Path="VoiceTyping.LatencyMs" />
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Margin="0,4,0,0" Style="{StaticResource HeroSubTextStyle}"
+                                   Text="{x:Static resx:Strings.Voice_Hero_OffHint}"
+                                   Visibility="{Binding VoiceTyping.IsEnabled, Converter={StaticResource InvertBooleanToVisibilityConverter}}" />
+                    </StackPanel>
+
+                    <controls:CardToggle Grid.Column="2" VerticalAlignment="Top" Margin="0,4,0,0"
+                                         IsOn="{Binding VoiceTyping.IsEnabled}" Style="{StaticResource HeroToggleStyle}"
+                                         AutomationProperties.Name="{x:Static resx:Strings.Settings_Nav_VoiceTyping}" />
+
+                    <!-- Start / stop, with the shortcut as a reminder. -->
+                    <WrapPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="18,16,0,0"
+                               Visibility="{Binding VoiceTyping.HostState, Converter={StaticResource EqualsToVisibilityConverter}, ConverterParameter=Running}">
+                        <Button Style="{DynamicResource AccentButtonStyle}" Padding="14,6" Margin="0,0,14,0"
+                                Command="{Binding VoiceTyping.ToggleDictationCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Microphone}" FontSize="14" Margin="0,0,8,0" />
+                                <TextBlock>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="{x:Static resx:Strings.Voice_StartDictation}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding VoiceTyping.IsDictating}" Value="True">
+                                                    <Setter Property="Text" Value="{x:Static resx:Strings.Voice_StopDictation}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </Button>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Static resx:Strings.Voice_OrPress}" VerticalAlignment="Center" Margin="0,0,8,2"
+                                       Style="{StaticResource HeroSubTextStyle}" />
+                            <ItemsControl ItemsSource="{Binding VoiceTyping.Hotkey, Converter={StaticResource HotkeyLabelsConverter}}"
+                                          Focusable="False" VerticalAlignment="Center">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <controls:KeyCap Content="{Binding}" Margin="0,0,5,0" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </WrapPanel>
+                </Grid>
+            </Grid>
+
+            <!-- ====================== Problems and first-run setup ====================== -->
+            <controls:InfoBanner Margin="0,0,0,12" Severity="Informational" Icon="&#xE896;"
+                                 Title="{x:Static resx:Strings.Voice_Setup_Title}"
+                                 Message="{x:Static resx:Strings.Voice_Setup_Message}"
+                                 Visibility="{Binding VoiceTyping.HostState, Converter={StaticResource EqualsToVisibilityConverter}, ConverterParameter=NotInstalled}">
+                <Button Style="{DynamicResource AccentButtonStyle}" Content="{x:Static resx:Strings.Voice_Setup_Button}"
+                        Command="{Binding VoiceTyping.RunSetupCommand}" />
+            </controls:InfoBanner>
+
+            <controls:InfoBanner Margin="0,0,0,12" Severity="Error"
+                                 Title="{x:Static resx:Strings.Voice_HostError_Title}"
+                                 Message="{Binding VoiceTyping.HostError}"
+                                 Visibility="{Binding VoiceTyping.HostError, Converter={StaticResource NullOrEmptyToVisibilityConverter}}">
+                <Button Content="{x:Static resx:Strings.Voice_Restart}" Command="{Binding VoiceTyping.RestartCommand}" />
+            </controls:InfoBanner>
+
+            <controls:InfoBanner Margin="0,0,0,12" Severity="Error"
+                                 Title="{x:Static resx:Strings.Voice_ModelError_Title}"
+                                 Message="{Binding VoiceTyping.ModelError}"
+                                 Visibility="{Binding VoiceTyping.ModelError, Converter={StaticResource NullOrEmptyToVisibilityConverter}}">
+                <Button Content="{x:Static resx:Strings.Voice_Retry}" Command="{Binding VoiceTyping.RetryCommand}" />
+            </controls:InfoBanner>
+
+            <Border Height="16" />
+
+            <!-- Everything below follows the master switch. -->
+            <StackPanel IsEnabled="{Binding VoiceTyping.IsEnabled}">
+
+                <!-- ============================ Shortcut ============================ -->
+                <controls:SettingsGroup Header="{x:Static resx:Strings.Voice_Group_Shortcut}">
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Keyboard}" WrapThreshold="640"
+                                           Header="{x:Static resx:Strings.Voice_Hotkey_Header}"
+                                           Description="{x:Static resx:Strings.Voice_Hotkey_Description}">
+                        <controls:HotkeyRecorder x:Name="Recorder" Hotkey="{Binding VoiceTyping.Hotkey}"
+                                                 RecordingStarted="Recorder_RecordingStarted"
+                                                 RecordingEnded="Recorder_RecordingEnded" />
+                    </controls:SettingsCard>
+
+                    <controls:InfoBanner Severity="Error" Title="{Binding VoiceTyping.HotkeyError}"
+                                         Visibility="{Binding VoiceTyping.HotkeyOk, Converter={StaticResource InvertBooleanToVisibilityConverter}}" />
+
+                    <!-- Only relevant while the shortcut actually is Ctrl + Alt + V. -->
+                    <StackPanel Orientation="Horizontal" Margin="4,6,0,0"
+                                Visibility="{Binding VoiceTyping.Hotkey, Converter={StaticResource EqualsToVisibilityConverter}, ConverterParameter=ctrl+alt+v}">
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Info}" FontSize="12" VerticalAlignment="Top" Margin="0,2,8,0"
+                                     Foreground="{DynamicResource SettingsSecondaryTextBrush}" />
+                        <TextBlock Style="{StaticResource SettingsCaptionTextStyle}"
+                                   Text="{x:Static resx:Strings.Voice_Hotkey_OfficeNote}" />
+                    </StackPanel>
+                </controls:SettingsGroup>
+
+                <!-- ============================= Speech ============================= -->
+                <controls:SettingsGroup Header="{x:Static resx:Strings.Voice_Group_Speech}">
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Speech}"
+                                           Header="{x:Static resx:Strings.Voice_Model_Header}"
+                                           Description="{x:Static resx:Strings.Voice_Model_Description}">
+                        <ComboBox Style="{StaticResource SettingsCardComboBoxStyle}"
+                                  SelectedItem="{Binding VoiceTyping.SelectedModel, Converter={StaticResource IgnoreNullConverter}}">
+                            <ComboBox.ItemsSource>
+                                <MultiBinding Converter="{StaticResource EnsureSelectionInListConverter}">
+                                    <Binding Path="VoiceTyping.AvailableModels" />
+                                    <Binding Path="VoiceTyping.AvailableModels.Count" />
+                                    <Binding Path="VoiceTyping.SelectedModel" />
+                                </MultiBinding>
+                            </ComboBox.ItemsSource>
+                        </ComboBox>
+                    </controls:SettingsCard>
+
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Processor}"
+                                           Header="{x:Static resx:Strings.Voice_Device_Header}"
+                                           Description="{x:Static resx:Strings.Voice_Device_Description}">
+                        <ComboBox Style="{StaticResource SettingsCardComboBoxStyle}"
+                                  ItemsSource="{x:Static voice:VoiceTypingService.Devices}"
+                                  SelectedItem="{Binding VoiceTyping.SelectedDevice, Converter={StaticResource IgnoreNullConverter}}" />
+                    </controls:SettingsCard>
+
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Microphone}"
+                                           Header="{x:Static resx:Strings.Voice_Microphone_Header}"
+                                           Description="{x:Static resx:Strings.Voice_Microphone_Description}">
+                        <ComboBox Style="{StaticResource SettingsCardComboBoxStyle}"
+                                  DisplayMemberPath="Display" SelectedValuePath="Value"
+                                  SelectedValue="{Binding VoiceTyping.SelectedMicrophone, Converter={StaticResource NullToEmptyStringConverter}}">
+                            <ComboBox.ItemsSource>
+                                <MultiBinding Converter="{StaticResource DefaultFirstOptionsConverter}">
+                                    <Binding Path="VoiceTyping.Microphones" />
+                                    <Binding Path="VoiceTyping.Microphones.Count" />
+                                </MultiBinding>
+                            </ComboBox.ItemsSource>
+                        </ComboBox>
+                    </controls:SettingsCard>
+
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Globe}"
+                                           Header="{x:Static resx:Strings.Voice_Language_Header}"
+                                           Description="{x:Static resx:Strings.Voice_Language_Description}">
+                        <ComboBox Style="{StaticResource SettingsCardComboBoxStyle}"
+                                  ItemsSource="{x:Static voice:VoiceTypingService.Languages}"
+                                  DisplayMemberPath="DisplayName" SelectedValuePath="Code"
+                                  SelectedValue="{Binding VoiceTyping.Language, Converter={StaticResource IgnoreNullConverter}}" />
+                    </controls:SettingsCard>
+                </controls:SettingsGroup>
+
+                <!-- ============================= Typing ============================= -->
+                <controls:SettingsGroup Header="{x:Static resx:Strings.Voice_Group_Typing}">
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Space}"
+                                           Header="{x:Static resx:Strings.Voice_LeadingSpace_Header}"
+                                           Description="{x:Static resx:Strings.Voice_LeadingSpace_Description}">
+                        <controls:CardToggle IsOn="{Binding VoiceTyping.LeadingSpace}" />
+                    </controls:SettingsCard>
+
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Font}"
+                                           Header="{x:Static resx:Strings.Voice_FixCaps_Header}"
+                                           Description="{x:Static resx:Strings.Voice_FixCaps_Description}">
+                        <controls:CardToggle IsOn="{Binding VoiceTyping.FixMidSentenceCaps}" />
+                    </controls:SettingsCard>
+
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Pause}"
+                                           Header="{x:Static resx:Strings.Voice_Silence_Header}"
+                                           Description="{x:Static resx:Strings.Voice_Silence_Description}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock MinWidth="64" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0"
+                                       Foreground="{DynamicResource SettingsPrimaryTextBrush}"
+                                       Text="{Binding VoiceTyping.SilenceMs, Converter={StaticResource StringFormatConverter},
+                                           ConverterParameter={x:Static resx:Strings.Voice_MsFormat}}" />
+                            <Slider Width="200" Minimum="300" Maximum="2000" TickFrequency="50" SmallChange="50" LargeChange="250"
+                                    IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{x:Static resx:Strings.Voice_Silence_Header}"
+                                    Value="{Binding VoiceTyping.SilenceMs}" />
+                        </StackPanel>
+                    </controls:SettingsCard>
+
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Speed}"
+                                           Header="{x:Static resx:Strings.Voice_TypeDelay_Header}"
+                                           Description="{x:Static resx:Strings.Voice_TypeDelay_Description}">
+                        <ui:NumberBox Style="{StaticResource SettingsCardNumberBoxStyle}" Minimum="0" Maximum="50"
+                                      SmallChange="1" LargeChange="5" Value="{Binding VoiceTyping.TypeDelayMs}" />
+                    </controls:SettingsCard>
+                </controls:SettingsGroup>
+
+                <!-- ============================= Overlay ============================= -->
+                <controls:SettingsGroup Header="{x:Static resx:Strings.Voice_Group_Overlay}">
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Personalization}" ContentPlacement="Below"
+                                           HorizontalContentAlignment="Stretch"
+                                           Header="{x:Static resx:Strings.Voice_Theme_Header}"
+                                           Description="{x:Static resx:Strings.Voice_Theme_Description}">
+                        <controls:ResponsiveGrid MinColumnWidth="128" MaxColumns="3" ColumnSpacing="10" RowSpacing="10"
+                                                 MaxWidth="560" HorizontalAlignment="Left" Margin="0,2,0,4">
+                            <!-- Auto: half ice, half deep sea. -->
+                            <RadioButton Style="{StaticResource SettingsTileRadioButtonStyle}" GroupName="VoiceTheme"
+                                         AutomationProperties.Name="{x:Static resx:Strings.Voice_Theme_Auto}"
+                                         IsChecked="{Binding VoiceTyping.VoiceTheme, Converter={StaticResource EqualsConverter}, ConverterParameter=auto}">
+                                <StackPanel>
+                                    <Grid Height="64" controls:RoundedClip.Radius="6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Background="{StaticResource IceSwatchBrush}" />
+                                        <Border>
+                                            <Border.Background>
+                                                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.7" RadiusY="0.7">
+                                                    <GradientStop Color="#307FD4FF" Offset="0" />
+                                                    <GradientStop Color="#007FD4FF" Offset="1" />
+                                                </RadialGradientBrush>
+                                            </Border.Background>
+                                        </Border>
+                                        <Path Data="{StaticResource SnowflakeGeometry}" Stroke="{StaticResource IceAccentBrush}"
+                                              StrokeThickness="1.8" Width="20" Height="20" Stretch="Uniform"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                        <Border Grid.Column="1" Background="{StaticResource SettingsDeepSeaBrush}" />
+                                        <Border Grid.Column="1" Background="{StaticResource SettingsDeepSeaGlowBrush}" />
+                                        <controls:JellyfishLayer Grid.Column="1" Count="1" Tint="{StaticResource AquaAccentColor}" />
+                                        <Rectangle Grid.Column="1" Width="1" HorizontalAlignment="Left" Fill="#33FFFFFF" />
+                                    </Grid>
+                                    <TextBlock Margin="4,9,4,0" FontWeight="SemiBold" Text="{x:Static resx:Strings.Voice_Theme_Auto}" />
+                                    <TextBlock Margin="4,1,4,0" Style="{StaticResource SettingsCaptionTextStyle}"
+                                               Text="{x:Static resx:Strings.Voice_Theme_AutoHint}" />
+                                </StackPanel>
+                            </RadioButton>
+
+                            <!-- Ice: navy glass and an ice-blue snowflake. -->
+                            <RadioButton Style="{StaticResource SettingsTileRadioButtonStyle}" GroupName="VoiceTheme"
+                                         AutomationProperties.Name="{x:Static resx:Strings.Voice_Theme_Ice}"
+                                         IsChecked="{Binding VoiceTyping.VoiceTheme, Converter={StaticResource EqualsConverter}, ConverterParameter=ice}">
+                                <StackPanel>
+                                    <Grid Height="64" controls:RoundedClip.Radius="6">
+                                        <Border Background="{StaticResource IceSwatchBrush}" />
+                                        <Border>
+                                            <Border.Background>
+                                                <RadialGradientBrush Center="0.5,0" GradientOrigin="0.5,0" RadiusX="0.8" RadiusY="1">
+                                                    <GradientStop Color="#337FD4FF" Offset="0" />
+                                                    <GradientStop Color="#007FD4FF" Offset="1" />
+                                                </RadialGradientBrush>
+                                            </Border.Background>
+                                        </Border>
+                                        <Border CornerRadius="11" Height="22" Padding="8,0" HorizontalAlignment="Center"
+                                                VerticalAlignment="Center" Background="#B30B1E33" BorderBrush="#407FD4FF" BorderThickness="1">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Path Data="{StaticResource SnowflakeGeometry}" Stroke="{StaticResource IceAccentBrush}"
+                                                      StrokeThickness="1.6" Width="11" Height="11" Stretch="Uniform"
+                                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" />
+                                                <ContentPresenter Content="{StaticResource IceAccentBrush}" Margin="6,0,0,0"
+                                                                  ContentTemplate="{StaticResource LevelBars}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Margin="4,9,4,0" FontWeight="SemiBold" Text="{x:Static resx:Strings.Voice_Theme_Ice}" />
+                                    <TextBlock Margin="4,1,4,0" Style="{StaticResource SettingsCaptionTextStyle}"
+                                               Text="{x:Static resx:Strings.Voice_Theme_IceHint}" />
+                                </StackPanel>
+                            </RadioButton>
+
+                            <!-- Jellyfish: deep sea with live jellyfish. -->
+                            <RadioButton Style="{StaticResource SettingsTileRadioButtonStyle}" GroupName="VoiceTheme"
+                                         AutomationProperties.Name="{x:Static resx:Strings.Voice_Theme_Jellyfish}"
+                                         IsChecked="{Binding VoiceTyping.VoiceTheme, Converter={StaticResource EqualsConverter}, ConverterParameter=jellyfish}">
+                                <StackPanel>
+                                    <Grid Height="64" controls:RoundedClip.Radius="6">
+                                        <Border Background="{StaticResource SettingsDeepSeaBrush}" />
+                                        <Border Background="{StaticResource SettingsDeepSeaGlowBrush}" />
+                                        <controls:JellyfishLayer Count="2" Tint="{StaticResource AquaAccentColor}" />
+                                        <Border CornerRadius="11" Height="22" Padding="8,0" HorizontalAlignment="Center"
+                                                VerticalAlignment="Center" Background="#99061620" BorderBrush="#4045D8F2" BorderThickness="1">
+                                            <ContentPresenter Content="{StaticResource AquaAccentBrush}"
+                                                              ContentTemplate="{StaticResource LevelBars}" />
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Margin="4,9,4,0" FontWeight="SemiBold" Text="{x:Static resx:Strings.Voice_Theme_Jellyfish}" />
+                                    <TextBlock Margin="4,1,4,0" Style="{StaticResource SettingsCaptionTextStyle}"
+                                               Text="{x:Static resx:Strings.Voice_Theme_JellyfishHint}" />
+                                </StackPanel>
+                            </RadioButton>
+                        </controls:ResponsiveGrid>
+                    </controls:SettingsCard>
+
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Picture}"
+                                           Header="{x:Static resx:Strings.Voice_Splash_Header}"
+                                           Description="{x:Static resx:Strings.Voice_Splash_Description}">
+                        <controls:CardToggle IsOn="{Binding VoiceTyping.ShowSplashOnLaunch}" />
+                    </controls:SettingsCard>
+                </controls:SettingsGroup>
+
+                <!-- ============================= Memory ============================= -->
+                <controls:SettingsGroup Header="{x:Static resx:Strings.Voice_Group_Memory}">
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Sleep}"
+                                           Header="{x:Static resx:Strings.Voice_IdleUnload_Header}"
+                                           Description="{x:Static resx:Strings.Voice_IdleUnload_Description}">
+                        <ui:NumberBox Style="{StaticResource SettingsCardNumberBoxStyle}" Minimum="0" Maximum="240"
+                                      SmallChange="1" LargeChange="15" Value="{Binding VoiceTyping.IdleUnloadMinutes}" />
+                    </controls:SettingsCard>
+                </controls:SettingsGroup>
+
+                <!-- ============================= Advanced ============================= -->
+                <controls:SettingsGroup Header="{x:Static resx:Strings.Voice_Group_Advanced}">
+                    <controls:SettingsExpander Icon="{x:Static utils:CommonGlyphs.Diagnostic}"
+                                               Header="{x:Static resx:Strings.Voice_Advanced_Header}"
+                                               Description="{x:Static resx:Strings.Voice_Advanced_Description}">
+                        <StackPanel>
+                            <controls:SettingsCard ContentPlacement="Below" HorizontalContentAlignment="Stretch"
+                                                   Header="{x:Static resx:Strings.Voice_PythonPath_Header}"
+                                                   Description="{x:Static resx:Strings.Voice_PythonPath_Description}">
+                                <Grid MaxWidth="640" HorizontalAlignment="Stretch">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding VoiceTyping.PythonPath}" FontFamily="Cascadia Mono, Consolas"
+                                             AutomationProperties.Name="{x:Static resx:Strings.Voice_PythonPath_Header}" />
+                                    <Button Grid.Column="1" Margin="8,0,0,0" Tag="python" Click="Browse_Click"
+                                            Content="{x:Static resx:Strings.Voice_Browse}" />
+                                </Grid>
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard ContentPlacement="Below" HorizontalContentAlignment="Stretch"
+                                                   Header="{x:Static resx:Strings.Voice_ModelsRoot_Header}"
+                                                   Description="{x:Static resx:Strings.Voice_ModelsRoot_Description}">
+                                <Grid MaxWidth="640" HorizontalAlignment="Stretch">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding VoiceTyping.ModelsRoot}" FontFamily="Cascadia Mono, Consolas"
+                                             AutomationProperties.Name="{x:Static resx:Strings.Voice_ModelsRoot_Header}" />
+                                    <Button Grid.Column="1" Margin="8,0,0,0" Tag="models" Click="Browse_Click"
+                                            Content="{x:Static resx:Strings.Voice_Browse}" />
+                                </Grid>
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard Header="{x:Static resx:Strings.Voice_PartialInterval_Header}"
+                                                   Description="{x:Static resx:Strings.Voice_PartialInterval_Description}">
+                                <ui:NumberBox Style="{StaticResource SettingsCardNumberBoxStyle}" Minimum="100" Maximum="2000"
+                                              SmallChange="50" LargeChange="200" Value="{Binding VoiceTyping.PartialIntervalMs}" />
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard Header="{x:Static resx:Strings.Voice_DebugAudio_Header}"
+                                                   Description="{x:Static resx:Strings.Voice_DebugAudio_Description}">
+                                <controls:CardToggle IsOn="{Binding VoiceTyping.DebugSaveAudio}" />
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard Header="{x:Static resx:Strings.Voice_Logs_Header}"
+                                                   Description="{x:Static resx:Strings.Voice_Logs_Description}">
+                                <Button Style="{StaticResource SettingsCardButtonStyle}" Content="{x:Static resx:Strings.Voice_Logs_Button}"
+                                        Command="{Binding VoiceTyping.OpenLogsCommand}" />
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard Header="{x:Static resx:Strings.Voice_RestartHost_Header}"
+                                                   Description="{x:Static resx:Strings.Voice_RestartHost_Description}">
+                                <Button Style="{StaticResource SettingsCardButtonStyle}" Content="{x:Static resx:Strings.Voice_Restart}"
+                                        Command="{Binding VoiceTyping.RestartCommand}" />
+                            </controls:SettingsCard>
+                        </StackPanel>
+                    </controls:SettingsExpander>
+                </controls:SettingsGroup>
+            </StackPanel>
+        </StackPanel>
+    </controls:ScrollViewerEx>
+</Page>

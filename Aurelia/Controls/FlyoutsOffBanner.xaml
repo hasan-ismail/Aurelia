@@ -1,0 +1,17 @@
+<UserControl x:Class="Aurelia.Controls.FlyoutsOffBanner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Aurelia.Controls"
+             xmlns:aurelia="clr-namespace:Aurelia"
+             xmlns:resx="clr-namespace:Aurelia.Properties"
+             Focusable="False"
+             Visibility="{Binding Source={x:Static aurelia:FlyoutHandler.Instance}, Path=FlyoutsEnabled,
+                Converter={StaticResource InvertBooleanToVisibilityConverter}}">
+    <!-- Shown at the top of each flyout module page while the Flyouts master switch is off. -->
+    <local:InfoBanner Severity="Informational" Margin="0,0,0,24"
+                      Title="{x:Static resx:Strings.FlyoutsOff_Title}"
+                      Message="{x:Static resx:Strings.FlyoutsOff_Message}">
+        <Button Style="{DynamicResource AccentButtonStyle}" Click="TurnOn_Click"
+                Content="{x:Static resx:Strings.FlyoutsOff_Button}" />
+    </local:InfoBanner>
+</UserControl>

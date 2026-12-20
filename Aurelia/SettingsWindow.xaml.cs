@@ -73,7 +73,8 @@ namespace Aurelia
             ("audio_module", typeof(AudioModulePage)),
             ("brightness_module", typeof(BrightnessModulePage)),
             ("airplane_mode_module", typeof(AirplaneModeModulePage)),
-            ("lock_keys_module", typeof(LockKeysModulePage))
+            ("lock_keys_module", typeof(LockKeysModulePage)),
+            ("voice_typing", typeof(VoiceTypingModulePage))
         };
 
         private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
@@ -82,6 +83,15 @@ namespace Aurelia
             {
                 var navItemTag = args.SelectedItemContainer.Tag.ToString();
                 NavView_Navigate(navItemTag, args.RecommendedNavigationTransitionInfo);
+            }
+        }
+
+        /// <summary>Shows the page with this tag (e.g. "voice_typing"). Unknown tags are ignored.</summary>
+        public void NavigateTo(string pageTag)
+        {
+            if (!string.IsNullOrEmpty(pageTag))
+            {
+                NavView_Navigate(pageTag, new EntranceNavigationTransitionInfo());
             }
         }
 

@@ -26,10 +26,23 @@ namespace Aurelia.Workarounds
             ApplyFix();
         }
 
+        /// <summary>Set when a fix was skipped because Aurelia's flyouts were off.</summary>
+        private static bool fixSkipped;
+
         public static void ApplyFix()
         {
             if (FlyoutHandler.HasInitialized)
             {
+                // With the flyouts off (WindowsDefault) or hiding everything (None), Aurelia never
+                // shows its flyout window, so don't flash it now. Catch up when they're turned on.
+                if (FlyoutHandler.Instance.DefaultFlyout != DefaultFlyout.Aurelia)
+                {
+                    fixSkipped = true;
+                    return;
+                }
+
+                fixSkipped = false;
+
                 var flyoutWindow = FlyoutHandler.Instance.OnScreenFlyoutWindow;
                 flyoutWindow?.Show();
 
@@ -44,6 +57,15 @@ namespace Aurelia.Workarounds
                         }
                     });
                 });
+            }
+        }
+
+        /// <summary>Applies a fix that was skipped while the flyouts were off, if there was one.</summary>
+        public static void ApplySkippedFix()
+        {
+            if (fixSkipped)
+            {
+                ApplyFix();
             }
         }
 

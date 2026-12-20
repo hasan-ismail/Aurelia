@@ -7,10 +7,9 @@
              xmlns:utils="clr-namespace:Aurelia.Utilities"
              xmlns:resx="clr-namespace:Aurelia.Properties"
              xmlns:input="clr-namespace:Aurelia.Input"
-             xmlns:designTime="clr-namespace:Aurelia.DesignTime"
              xmlns:local="clr-namespace:Aurelia"
              xmlns:behaviors="clr-namespace:Aurelia.Behaviors"
-             mc:Ignorable="d" d:DataContext="{d:DesignInstance designTime:MockMediaSession}"
+             mc:Ignorable="d"
              Width="{DynamicResource FlyoutWidth}" Height="{DynamicResource DefaultSessionControlHeight}" VerticalAlignment="Top">
     <Border CornerRadius="{DynamicResource FlyoutCornerRadius}">
         <Grid x:Name="ContentGrid">

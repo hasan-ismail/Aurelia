@@ -185,9 +185,6 @@
   <data name="About.OpenNewIssue" xml:space="preserve">
     <value>Повідомити про проблему</value>
   </data>
-  <data name="About.RateAndReview" xml:space="preserve">
-    <value>Оцінити та переглянути в Microsoft Store</value>
-  </data>
   <data name="About.Version" xml:space="preserve">
     <value>Версія: </value>
   </data>

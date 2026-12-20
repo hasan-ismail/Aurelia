@@ -338,3 +338,9 @@ ASALocalRun/
 
 # BeatPulse healthcheck temp database
 healthchecksdb
+# Aurelia Voice (npu-dictate)
+npu-dictate/npu_dictate/assets/*.onnx
+.pytest_cache/
+
+# Claude Code agent worktrees and local settings
+.claude/

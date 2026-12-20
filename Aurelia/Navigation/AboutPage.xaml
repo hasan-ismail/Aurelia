@@ -1,4 +1,4 @@
-﻿<Page x:Class="Aurelia.Navigation.AboutPage"
+<Page x:Class="Aurelia.Navigation.AboutPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -9,49 +9,76 @@
       xmlns:resx="clr-namespace:Aurelia.Properties"
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800">
-    <controls:ScrollViewerEx>
-        <ui:SimpleStackPanel Spacing="10" Margin="20">
-            <TextBlock FontWeight="SemiBold" Style="{DynamicResource TitleTextBlockStyle}"
-                       Text="{x:Static local:Program.AppName}" />
-            <Image Source="/Assets/Images/Aurelia_128.png" HorizontalAlignment="Left" Height="128" />
-            <TextBlock TextWrapping="Wrap" Text="{x:Static resx:Strings.About_AppDescription}" />
-            <TextBlock TextWrapping="Wrap" FontWeight="Bold" FontStyle="Italic" Text="{x:Static resx:Strings.About_FileABug}" />
-            <TextBlock>
-                <Run Text="{x:Static resx:Strings.About_Version}" />
-                <Bold>
-                    <Run Text="{x:Static local:Program.AppVersion}" />
-                </Bold>
-            </TextBlock>
-            <ui:HyperlinkButton Content="{x:Static resx:Strings.About_GitHub}"
-                                NavigateUri="https://github.com/hasan-ismail/Aurelia" />
-            <ui:HyperlinkButton Content="{x:Static resx:Strings.About_Contributors}"
-                                NavigateUri="https://github.com/hasan-ismail/Aurelia/graphs/contributors" />
-            <ui:HyperlinkButton Content="{x:Static resx:Strings.About_Dependencies}"
-                                NavigateUri="https://github.com/hasan-ismail/Aurelia/network/dependencies" />
-            <ui:HyperlinkButton Content="{x:Static resx:Strings.About_OpenNewIssue}"
-                                NavigateUri="https://github.com/hasan-ismail/Aurelia/issues/new/choose" />
+    <controls:ScrollViewerEx VerticalScrollBarVisibility="Auto">
+        <StackPanel Style="{StaticResource SettingsPageContentStyle}">
 
+            <!-- ============================== Identity ============================== -->
+            <Border Margin="0,0,0,28" Padding="24,22" CornerRadius="12" BorderThickness="1"
+                    Background="{DynamicResource SettingsCardBackgroundBrush}"
+                    BorderBrush="{DynamicResource SettingsCardBorderBrush}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Source="/Assets/Images/Aurelia_256.png" Width="80" Height="80" VerticalAlignment="Top"
+                           RenderOptions.BitmapScalingMode="HighQuality" />
+                    <StackPanel Grid.Column="1" Margin="22,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Aurelia" Style="{StaticResource SettingsPageTitleTextStyle}" />
+                        <TextBlock Margin="0,2,0,0" Style="{StaticResource SettingsCaptionTextStyle}" FontSize="13"
+                                   Text="{Binding Source={x:Static local:Program.AppVersion}, Converter={StaticResource StringFormatConverter},
+                                       ConverterParameter={x:Static resx:Strings.About_VersionFormat}}" />
+                        <TextBlock Margin="0,10,0,0" Style="{StaticResource SettingsBodyTextStyle}"
+                                   Text="{x:Static resx:Strings.About_AppDescription}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ================================ Links ================================ -->
+            <controls:SettingsGroup Header="{x:Static resx:Strings.About_Links}"
+                                    Description="{x:Static resx:Strings.About_FileABug}">
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Code}" IsClickEnabled="True"
+                                       ActionIcon="{x:Static utils:CommonGlyphs.OpenInNew}"
+                                       Header="{x:Static resx:Strings.About_GitHub}"
+                                       Description="github.com/hasan-ismail/Aurelia"
+                                       Click="Link_Click" Tag="https://github.com/hasan-ismail/Aurelia" />
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.People}" IsClickEnabled="True"
+                                       ActionIcon="{x:Static utils:CommonGlyphs.OpenInNew}"
+                                       Header="{x:Static resx:Strings.About_Contributors}"
+                                       Click="Link_Click" Tag="https://github.com/hasan-ismail/Aurelia/graphs/contributors" />
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Library}" IsClickEnabled="True"
+                                       ActionIcon="{x:Static utils:CommonGlyphs.OpenInNew}"
+                                       Header="{x:Static resx:Strings.About_Dependencies}"
+                                       Click="Link_Click" Tag="https://github.com/hasan-ismail/Aurelia/network/dependencies" />
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Bug}" IsClickEnabled="True"
+                                       ActionIcon="{x:Static utils:CommonGlyphs.OpenInNew}"
+                                       Header="{x:Static resx:Strings.About_OpenNewIssue}"
+                                       Click="Link_Click" Tag="https://github.com/hasan-ismail/Aurelia/issues/new/choose" />
+            </controls:SettingsGroup>
+
+            <!-- ================================ Licence ================================ -->
             <!-- The AGPL expects an interactive program to show its copyright, state that there is
                  no warranty, and say how to read the licence. The source link is what the licence
                  is ultimately about, so it belongs here too. -->
-            <Border Margin="0,10,0,0" Padding="14" CornerRadius="8"
-                    Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}">
-                <ui:SimpleStackPanel Spacing="6">
-                    <TextBlock TextWrapping="Wrap" Opacity="0.85"
-                               Text="{x:Static resx:Strings.About_License}" />
-                    <TextBlock TextWrapping="Wrap" Opacity="0.7"
-                               Style="{DynamicResource CaptionTextBlockStyle}"
-                               Text="{x:Static local:Program.Copyright}" />
-                    <ui:SimpleStackPanel Orientation="Horizontal" Spacing="4">
-                        <ui:HyperlinkButton Content="{x:Static resx:Strings.About_ViewLicense}"
-                                            NavigateUri="https://github.com/hasan-ismail/Aurelia/blob/main/LICENSE" />
-                        <ui:HyperlinkButton Content="{x:Static resx:Strings.About_SourceCode}"
-                                            NavigateUri="https://github.com/hasan-ismail/Aurelia" />
-                        <ui:HyperlinkButton Content="{x:Static resx:Strings.About_ThirdPartyNotices}"
-                                            NavigateUri="https://github.com/hasan-ismail/Aurelia/blob/main/NOTICE.md" />
-                    </ui:SimpleStackPanel>
-                </ui:SimpleStackPanel>
-            </Border>
-        </ui:SimpleStackPanel>
+            <controls:SettingsGroup Header="{x:Static resx:Strings.About_LicenseHeader}">
+                <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Certificate}" ContentPlacement="Below"
+                                       Header="GNU Affero General Public License v3.0"
+                                       Description="{x:Static local:Program.Copyright}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SettingsBodyTextStyle}" FontSize="13"
+                                   Foreground="{DynamicResource SettingsSecondaryTextBrush}"
+                                   Text="{x:Static resx:Strings.About_License}" />
+                        <WrapPanel Margin="-6,8,0,0">
+                            <ui:HyperlinkButton Content="{x:Static resx:Strings.About_ViewLicense}" Margin="0,0,8,0"
+                                                NavigateUri="https://github.com/hasan-ismail/Aurelia/blob/main/LICENSE" />
+                            <ui:HyperlinkButton Content="{x:Static resx:Strings.About_SourceCode}" Margin="0,0,8,0"
+                                                NavigateUri="https://github.com/hasan-ismail/Aurelia" />
+                            <ui:HyperlinkButton Content="{x:Static resx:Strings.About_ThirdPartyNotices}"
+                                                NavigateUri="https://github.com/hasan-ismail/Aurelia/blob/main/NOTICE.md" />
+                        </WrapPanel>
+                    </StackPanel>
+                </controls:SettingsCard>
+            </controls:SettingsGroup>
+        </StackPanel>
     </controls:ScrollViewerEx>
 </Page>

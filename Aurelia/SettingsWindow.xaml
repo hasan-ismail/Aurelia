@@ -5,86 +5,144 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ui="http://schemas.modernwpf.com/2019"
         xmlns:local="clr-namespace:Aurelia"
+        xmlns:controls="clr-namespace:Aurelia.Controls"
         xmlns:media="clr-namespace:Aurelia.UI.Fluent.Media"
         xmlns:utils="clr-namespace:Aurelia.Utilities"
         xmlns:resx="clr-namespace:Aurelia.Properties"
         mc:Ignorable="d" d:DesignHeight="450" d:DesignWidth="800" Height="700" Width="900"
         ui:WindowHelper.UseModernWindowStyle="True" ui:TitleBar.ExtendViewIntoTitleBar="True"
         media:RevealBrushHelper.TrackThisElement="True"
-        Title="{x:Static resx:Strings.SettingsItem}" MinWidth="350" Icon="Assets\Logo.ico">
-    <ui:NavigationView x:Name="NavView" IsTitleBarAutoPaddingEnabled="False" IsSettingsVisible="False"
-                       IsTabStop="False" SelectionChanged="NavView_SelectionChanged" IsPaneOpen="True"
-                       BackRequested="NavView_BackRequested" PaneDisplayMode="Auto"
-                       OpenPaneLength="224" ExpandedModeThresholdWidth="800" CompactModeThresholdWidth="350">
-        <ui:NavigationView.MenuItems>
-            <ui:NavigationViewItem Content="{x:Static resx:Strings.GeneralSettings}" Tag="general">
-                <ui:NavigationViewItem.Icon>
-                    <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Settings}" />
-                </ui:NavigationViewItem.Icon>
-            </ui:NavigationViewItem>
-            <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Personalization}" Tag="personalization">
-                <ui:NavigationViewItem.Icon>
-                    <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Personalization}" />
-                </ui:NavigationViewItem.Icon>
-            </ui:NavigationViewItem>
-            <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Layout}" Tag="layout">
-                <ui:NavigationViewItem.Icon>
-                    <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Layout}" />
-                </ui:NavigationViewItem.Icon>
-            </ui:NavigationViewItem>
-            <ui:NavigationViewItemSeparator />
-            <ui:NavigationViewItemHeader Content="{x:Static resx:Strings.Settings_Modules}" />
-            <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Modules_Audio}" Tag="audio_module">
-                <ui:NavigationViewItem.Icon>
-                    <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Audio}" />
-                </ui:NavigationViewItem.Icon>
-            </ui:NavigationViewItem>
-            <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Modules_Brightness}" Tag="brightness_module">
-                <ui:NavigationViewItem.Icon>
-                    <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Brightness}" />
-                </ui:NavigationViewItem.Icon>
-            </ui:NavigationViewItem>
-            <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Modules_Airplane}" Tag="airplane_mode_module">
-                <ui:NavigationViewItem.Icon>
-                    <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Airplane}" />
-                </ui:NavigationViewItem.Icon>
-            </ui:NavigationViewItem>
-            <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Modules_LockKeys}" Tag="lock_keys_module">
-                <ui:NavigationViewItem.Icon>
-                    <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Lock}" />
-                </ui:NavigationViewItem.Icon>
-            </ui:NavigationViewItem>
-        </ui:NavigationView.MenuItems>
-        <ui:NavigationView.FooterMenuItems>
-            <ui:NavigationViewItem Content="{x:Static resx:Strings.About}" Tag="about">
-                <ui:NavigationViewItem.Icon>
-                    <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Info}" />
-                </ui:NavigationViewItem.Icon>
-            </ui:NavigationViewItem>
-        </ui:NavigationView.FooterMenuItems>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid>
-                <TextBlock x:Name="HeaderBlock" VerticalAlignment="Center"
-                           Margin="12,45,0,11" Style="{DynamicResource TitleTextBlockStyle}" />
-            </Grid>
-            <ui:Frame x:Name="ContentFrame" Grid.Row="1" IsTabStop="True" />
-            <Grid Grid.Row="2" Height="48"
-                  Background="{DynamicResource NavigationViewExpandedPaneBackground}"
-                  Visibility="{Binding Source={x:Static local:FlyoutHandler.Instance},
-                      Path=UIManager.RestartRequired, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="48" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Info}"
-                             VerticalAlignment="Center" HorizontalAlignment="Center" />
-                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{x:Static resx:Strings.Settings_RestartRequired}" />
-            </Grid>
-        </Grid>
-    </ui:NavigationView>
+        Title="{x:Static resx:Strings.SettingsItem}" MinWidth="350" MinHeight="400" Icon="Assets\Logo.ico">
+    <Window.Resources>
+        <!-- Every ModernWpf control in this window uses the Windows 11 text face where available. -->
+        <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI Variable Text, Segoe UI</FontFamily>
+
+        <!-- The window background follows the theme preset: deep sea for Jellyfish, neutral otherwise. -->
+        <Style x:Key="RootGridStyle" TargetType="Grid">
+            <Setter Property="Background" Value="{DynamicResource SettingsWindowBackgroundBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Source={x:Static local:FlyoutHandler.Instance}, Path=UIManager.FlyoutJellyfishEnabled}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource SettingsJellyfishWindowBackgroundBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid" Style="{StaticResource RootGridStyle}"
+          TextElement.FontFamily="{DynamicResource SettingsTextFontFamily}">
+
+        <!-- Jellyfish: a faint aqua glow, as if light were coming down through the water. -->
+        <Rectangle IsHitTestVisible="False"
+                   Visibility="{Binding Source={x:Static local:FlyoutHandler.Instance}, Path=UIManager.FlyoutJellyfishEnabled,
+                       Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.85,0" GradientOrigin="0.85,0" RadiusX="0.75" RadiusY="0.7">
+                    <GradientStop Color="#2645D8F2" Offset="0" />
+                    <GradientStop Color="#0845D8F2" Offset="0.55" />
+                    <GradientStop Color="#0045D8F2" Offset="1" />
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <ui:NavigationView x:Name="NavView" IsTitleBarAutoPaddingEnabled="False" IsSettingsVisible="False"
+                           IsTabStop="False" SelectionChanged="NavView_SelectionChanged" IsPaneOpen="True"
+                           BackRequested="NavView_BackRequested" PaneDisplayMode="Auto"
+                           OpenPaneLength="248" ExpandedModeThresholdWidth="800" CompactModeThresholdWidth="350">
+            <ui:NavigationView.Resources>
+                <!-- Let the window background run under the pane, Windows 11 style. -->
+                <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="Transparent" />
+            </ui:NavigationView.Resources>
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItem Content="{x:Static resx:Strings.GeneralSettings}" Tag="general">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Settings}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Appearance}" Tag="personalization">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Personalization}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Layout}" Tag="layout">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Layout}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+
+                <ui:NavigationViewItemHeader Content="{x:Static resx:Strings.Settings_Nav_Flyouts}" />
+                <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Modules_Audio}" Tag="audio_module">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Audio}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Modules_Brightness}" Tag="brightness_module">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Brightness}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Modules_Airplane}" Tag="airplane_mode_module">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Airplane}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Modules_LockKeys}" Tag="lock_keys_module">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Lock}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+
+                <ui:NavigationViewItemHeader Content="{x:Static resx:Strings.Settings_Nav_Voice}" />
+                <ui:NavigationViewItem Content="{x:Static resx:Strings.Settings_Nav_VoiceTyping}" Tag="voice_typing">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Microphone}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+            </ui:NavigationView.MenuItems>
+            <ui:NavigationView.FooterMenuItems>
+                <ui:NavigationViewItem Content="{x:Static resx:Strings.About}" Tag="about">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Glyph="{x:Static utils:CommonGlyphs.Info}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+            </ui:NavigationView.FooterMenuItems>
+
+            <!-- The content layer: a slightly lifted sheet with a rounded top-left corner. -->
+            <Border Margin="0,48,0,0" CornerRadius="8,0,0,0" BorderThickness="1,1,0,0"
+                    Background="{DynamicResource SettingsLayerBackgroundBrush}"
+                    BorderBrush="{DynamicResource SettingsLayerBorderBrush}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="HeaderBlock" Margin="36,26,36,4" MaxWidth="1000" HorizontalAlignment="Stretch"
+                               Style="{StaticResource SettingsPageTitleTextStyle}" />
+                    <ui:Frame x:Name="ContentFrame" Grid.Row="1" IsTabStop="True">
+                        <!-- Content softly fades out as it scrolls up under the page title. -->
+                        <ui:Frame.OpacityMask>
+                            <LinearGradientBrush MappingMode="Absolute" StartPoint="0,0" EndPoint="0,16">
+                                <GradientStop Color="#00000000" Offset="0" />
+                                <GradientStop Color="#FF000000" Offset="1" />
+                            </LinearGradientBrush>
+                        </ui:Frame.OpacityMask>
+                    </ui:Frame>
+                    <controls:InfoBanner Grid.Row="2" Margin="36,8,36,16" Severity="Informational"
+                                         Title="{x:Static resx:Strings.Settings_RestartRequired}"
+                                         Visibility="{Binding Source={x:Static local:FlyoutHandler.Instance},
+                                             Path=UIManager.RestartRequired, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                </Grid>
+            </Border>
+        </ui:NavigationView>
+
+        <!-- App name in the title bar, beside the back button. -->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left"
+                    Margin="52,0,0,0" Height="40" IsHitTestVisible="False">
+            <Image Source="/Assets/Images/Aurelia_32.png" Width="16" Height="16" VerticalAlignment="Center"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
+            <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12"
+                       Foreground="{DynamicResource SettingsSecondaryTextBrush}"
+                       Text="{x:Static resx:Strings.Settings_TitleBar}" />
+        </StackPanel>
+    </Grid>
 </Window>

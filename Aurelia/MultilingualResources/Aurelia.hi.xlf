@@ -236,10 +236,6 @@
           <source>Open a new issue</source>
           <target state="needs-review-translation" state-qualifier="mt-suggestion">एक नया मुद्दा खोलें</target>
         </trans-unit>
-        <trans-unit id="About.RateAndReview" translate="yes" xml:space="preserve">
-          <source>Rate and Review on Microsoft Store</source>
-          <target state="needs-review-translation" state-qualifier="mt-suggestion">माइक्रोसॉफ्ट स्टोर पर दर और समीक्षा</target>
-        </trans-unit>
         <trans-unit id="About.Version" translate="yes" xml:space="preserve">
           <source>Version : </source>
           <target state="needs-review-translation" state-qualifier="mt-suggestion">संस्करण: </target>

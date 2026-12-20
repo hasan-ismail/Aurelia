@@ -29,7 +29,9 @@ namespace Aurelia.Helpers
 
         private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
-        private const string RunValueName = "Aurelia";
+        // "Aurelia" for the real app (the installer writes the same name). A development copy run
+        // with AURELIA_INSTANCE gets its own entry, so it can never repoint the real one at itself.
+        private static string RunValueName => Program.AppName;
 
         private const int APPMODEL_ERROR_NO_PACKAGE = 15700;
 

@@ -124,15 +124,6 @@ namespace Aurelia.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Rate and Review on Microsoft Store.
-        /// </summary>
-        public static string About_RateAndReview {
-            get {
-                return ResourceManager.GetString("About.RateAndReview", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Version : .
         /// </summary>
         public static string About_Version {
@@ -880,15 +871,6 @@ namespace Aurelia.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Link brightness across displays.
-        /// </summary>
-        public static string BrightnessControl_SyncDisplays {
-            get {
-                return ResourceManager.GetString("BrightnessControl.SyncDisplays", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Aurelia is free software under the GNU Affero General Public License v3.0....
         /// </summary>
         public static string About_License {
@@ -1299,6 +1281,1392 @@ namespace Aurelia.Properties {
         public static string UnpinTopBar {
             get {
                 return ResourceManager.GetString("UnpinTopBar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Licence.
+        /// </summary>
+        public static string About_LicenseHeader {
+            get {
+                return ResourceManager.GetString("About.LicenseHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Links.
+        /// </summary>
+        public static string About_Links {
+            get {
+                return ResourceManager.GetString("About.Links", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0}.
+        /// </summary>
+        public static string About_VersionFormat {
+            get {
+                return ResourceManager.GetString("About.VersionFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows whether airplane mode is on when you press the airplane mode key.
+        /// </summary>
+        public static string Airplane_Enable_Description {
+            get {
+                return ResourceManager.GetString("Airplane.Enable.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Colours the sliders, switches and highlights in the flyouts and in this window.
+        /// </summary>
+        public static string Appearance_Accent_Description {
+            get {
+                return ResourceManager.GetString("Appearance.Accent.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fade flyouts in and out instead of popping them up.
+        /// </summary>
+        public static string Appearance_Animation_Description {
+            get {
+                return ResourceManager.GetString("Appearance.Animation.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light or dark for this settings window.
+        /// </summary>
+        public static string Appearance_AppTheme_Description {
+            get {
+                return ResourceManager.GetString("Appearance.AppTheme.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show the full-colour Aurelia icon instead of one that matches the taskbar.
+        /// </summary>
+        public static string Appearance_ColoredTray_Description {
+            get {
+                return ResourceManager.GetString("Appearance.ColoredTray.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to From square corners to soft, rounded ones.
+        /// </summary>
+        public static string Appearance_Corner_Description {
+            get {
+                return ResourceManager.GetString("Appearance.Corner.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light, dark, or follow your Windows setting.
+        /// </summary>
+        public static string Appearance_FlyoutTheme_Description {
+            get {
+                return ResourceManager.GetString("Appearance.FlyoutTheme.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mode and colour.
+        /// </summary>
+        public static string Appearance_Group_Mode {
+            get {
+                return ResourceManager.GetString("Appearance.Group.Mode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Glass and shape.
+        /// </summary>
+        public static string Appearance_Group_Surface {
+            get {
+                return ResourceManager.GetString("Appearance.Group.Surface", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Timing.
+        /// </summary>
+        public static string Appearance_Group_Timing {
+            get {
+                return ResourceManager.GetString("Appearance.Group.Timing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notification area.
+        /// </summary>
+        public static string Appearance_Group_Tray {
+            get {
+                return ResourceManager.GetString("Appearance.Group.Tray", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lower lets more of the desktop show through the glass.
+        /// </summary>
+        public static string Appearance_Opacity_Description {
+            get {
+                return ResourceManager.GetString("Appearance.Opacity.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use the accent colour from Windows settings instead of the theme's own.
+        /// </summary>
+        public static string Appearance_SystemAccent_Description {
+            get {
+                return ResourceManager.GetString("Appearance.SystemAccent.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How long a flyout stays on screen. Recommended: {0} ms.
+        /// </summary>
+        public static string Appearance_Timeout_DescriptionFormat {
+            get {
+                return ResourceManager.GetString("Appearance.Timeout.DescriptionFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The strip with the pin and close buttons at the top of a flyout.
+        /// </summary>
+        public static string Appearance_TopBar_Description {
+            get {
+                return ResourceManager.GetString("Appearance.TopBar.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quick access to settings and to exiting Aurelia.
+        /// </summary>
+        public static string Appearance_Tray_Description {
+            get {
+                return ResourceManager.GetString("Appearance.Tray.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Volume and media controls when you press a volume or media key.
+        /// </summary>
+        public static string Audio_Enable_Description {
+            get {
+                return ResourceManager.GetString("Audio.Enable.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How many playing apps to list at once in the vertical layout.
+        /// </summary>
+        public static string Audio_MaxSessions_Description {
+            get {
+                return ResourceManager.GetString("Audio.MaxSessions.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play, pause and skip right under the volume slider.
+        /// </summary>
+        public static string Audio_MediaInVolume_Description {
+            get {
+                return ResourceManager.GetString("Audio.MediaInVolume.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show media controls in the volume flyout.
+        /// </summary>
+        public static string Audio_MediaInVolume_Header {
+            get {
+                return ResourceManager.GetString("Audio.MediaInVolume.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How several playing apps are laid out.
+        /// </summary>
+        public static string Audio_Orientation_Description {
+            get {
+                return ResourceManager.GetString("Audio.Orientation.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Which side the album art sits on.
+        /// </summary>
+        public static string Audio_Thumbnail_Description {
+            get {
+                return ResourceManager.GetString("Audio.Thumbnail.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Blurs the album art behind the media controls.
+        /// </summary>
+        public static string Audio_ThumbnailBackground_Description {
+            get {
+                return ResourceManager.GetString("Audio.ThumbnailBackground.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change the volume from the media flyout as well.
+        /// </summary>
+        public static string Audio_VolumeInMedia_Description {
+            get {
+                return ResourceManager.GetString("Audio.VolumeInMedia.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show volume in the media flyout.
+        /// </summary>
+        public static string Audio_VolumeInMedia_Header {
+            get {
+                return ResourceManager.GetString("Audio.VolumeInMedia.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On ASUS dual-screen laptops, ScreenXpert keeps the second screen in step..
+        /// </summary>
+        public static string Brightness_Asus_Note {
+            get {
+                return ResourceManager.GetString("Brightness.Asus.Note", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One slider sets the brightness of every display Aurelia controls:.
+        /// </summary>
+        public static string Brightness_Displays_Description {
+            get {
+                return ResourceManager.GetString("Brightness.Displays.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Brightness moves all your screens together.
+        /// </summary>
+        public static string Brightness_Displays_Header {
+            get {
+                return ResourceManager.GetString("Brightness.Displays.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows a brightness slider when you press a brightness key.
+        /// </summary>
+        public static string Brightness_Enable_Description {
+            get {
+                return ResourceManager.GetString("Brightness.Enable.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Displays.
+        /// </summary>
+        public static string Brightness_Group_Displays {
+            get {
+                return ResourceManager.GetString("Brightness.Group.Displays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No displays with adjustable brightness were found..
+        /// </summary>
+        public static string Brightness_NoDisplays {
+            get {
+                return ResourceManager.GetString("Brightness.NoDisplays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn on flyouts.
+        /// </summary>
+        public static string FlyoutsOff_Button {
+            get {
+                return ResourceManager.GetString("FlyoutsOff.Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn them on in General to use this module..
+        /// </summary>
+        public static string FlyoutsOff_Message {
+            get {
+                return ResourceManager.GetString("FlyoutsOff.Message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Flyouts are off.
+        /// </summary>
+        public static string FlyoutsOff_Title {
+            get {
+                return ResourceManager.GetString("FlyoutsOff.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aurelia has nothing to do while both are off. You can exit it until you need it again..
+        /// </summary>
+        public static string General_BothOff_Message {
+            get {
+                return ResourceManager.GetString("General.BothOff.Message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Flyouts and voice typing are both off.
+        /// </summary>
+        public static string General_BothOff_Title {
+            get {
+                return ResourceManager.GetString("General.BothOff.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exit.
+        /// </summary>
+        public static string General_Exit_Button {
+            get {
+                return ResourceManager.GetString("General.Exit.Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Closes Aurelia completely. Windows' own flyouts come back and voice typing stops..
+        /// </summary>
+        public static string General_Exit_Description {
+            get {
+                return ResourceManager.GetString("General.Exit.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exit Aurelia.
+        /// </summary>
+        public static string General_Exit_Header {
+            get {
+                return ResourceManager.GetString("General.Exit.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Aurelia's flyout.
+        /// </summary>
+        public static string General_FlyoutKey_Aurelia {
+            get {
+                return ResourceManager.GetString("General.FlyoutKey.Aurelia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What appears when you press a volume, brightness or other flyout key.
+        /// </summary>
+        public static string General_FlyoutKey_Description {
+            get {
+                return ResourceManager.GetString("General.FlyoutKey.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When a flyout key is pressed.
+        /// </summary>
+        public static string General_FlyoutKey_Header {
+            get {
+                return ResourceManager.GetString("General.FlyoutKey.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show nothing.
+        /// </summary>
+        public static string General_FlyoutKey_None {
+            get {
+                return ResourceManager.GetString("General.FlyoutKey.None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Volume, media, brightness, airplane mode and lock keys.
+        /// </summary>
+        public static string General_FlyoutsTile_Footer {
+            get {
+                return ResourceManager.GetString("General.FlyoutsTile.Footer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Off — Windows shows its own flyouts.
+        /// </summary>
+        public static string General_FlyoutsTile_Off {
+            get {
+                return ResourceManager.GetString("General.FlyoutsTile.Off", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On — Aurelia's flyouts replace Windows'.
+        /// </summary>
+        public static string General_FlyoutsTile_On {
+            get {
+                return ResourceManager.GetString("General.FlyoutsTile.On", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Flyouts.
+        /// </summary>
+        public static string General_FlyoutsTile_Title {
+            get {
+                return ResourceManager.GetString("General.FlyoutsTile.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Each feature works on its own — turn on either one, or both..
+        /// </summary>
+        public static string General_Independent {
+            get {
+                return ResourceManager.GetString("General.Independent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset.
+        /// </summary>
+        public static string General_Reset_Button {
+            get {
+                return ResourceManager.GetString("General.Reset.Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Puts every Aurelia setting back the way it was on first run.
+        /// </summary>
+        public static string General_Reset_Description {
+            get {
+                return ResourceManager.GetString("General.Reset.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Aurelia automatically when you sign in to Windows.
+        /// </summary>
+        public static string General_Startup_Description {
+            get {
+                return ResourceManager.GetString("General.Startup.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Glass flyouts and voice typing for Windows.
+        /// </summary>
+        public static string General_Tagline {
+            get {
+                return ResourceManager.GetString("General.Tagline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speak, and it types for you — right on your PC's NPU.
+        /// </summary>
+        public static string General_VoiceTile_Footer {
+            get {
+                return ResourceManager.GetString("General.VoiceTile.Footer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change.
+        /// </summary>
+        public static string Hotkey_Change {
+            get {
+                return ResourceManager.GetString("Hotkey.Change", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Ctrl, Alt or Win — or use F13 to F24 on their own.
+        /// </summary>
+        public static string Hotkey_NeedModifier {
+            get {
+                return ResourceManager.GetString("Hotkey.NeedModifier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Press a new shortcut… Esc to cancel.
+        /// </summary>
+        public static string Hotkey_Prompt {
+            get {
+                return ResourceManager.GetString("Hotkey.Prompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset.
+        /// </summary>
+        public static string Hotkey_Reset {
+            get {
+                return ResourceManager.GetString("Hotkey.Reset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That key can't be used in a shortcut.
+        /// </summary>
+        public static string Hotkey_Unsupported {
+            get {
+                return ResourceManager.GetString("Hotkey.Unsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Which edge or corner of the screen flyouts appear at.
+        /// </summary>
+        public static string Layout_Alignment_Description {
+            get {
+                return ResourceManager.GetString("Layout.Alignment.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show flyouts on.
+        /// </summary>
+        public static string Layout_Display_Header {
+            get {
+                return ResourceManager.GetString("Layout.Display.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Which way a flyout grows when it has more to show.
+        /// </summary>
+        public static string Layout_Expand_Description {
+            get {
+                return ResourceManager.GetString("Layout.Expand.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arrangement.
+        /// </summary>
+        public static string Layout_Group_Arrangement {
+            get {
+                return ResourceManager.GetString("Layout.Group.Arrangement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto keeps flyouts aligned to an edge; manual puts them at an exact spot.
+        /// </summary>
+        public static string Layout_PlacementMode_Description {
+            get {
+                return ResourceManager.GetString("Layout.PlacementMode.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Where flyouts appear, in pixels from the top-left of the display.
+        /// </summary>
+        public static string Layout_Position_Description {
+            get {
+                return ResourceManager.GetString("Layout.Position.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The order of the cards inside a flyout.
+        /// </summary>
+        public static string Layout_Stacking_Description {
+            get {
+                return ResourceManager.GetString("Layout.Stacking.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows whether a lock key is on when you press it.
+        /// </summary>
+        public static string LockKeys_Enable_Description {
+            get {
+                return ResourceManager.GetString("LockKeys.Enable.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keys.
+        /// </summary>
+        public static string LockKeys_Group {
+            get {
+                return ResourceManager.GetString("LockKeys.Group", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Flyouts.
+        /// </summary>
+        public static string Settings_Nav_Flyouts {
+            get {
+                return ResourceManager.GetString("Settings.Nav.Flyouts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Voice.
+        /// </summary>
+        public static string Settings_Nav_Voice {
+            get {
+                return ResourceManager.GetString("Settings.Nav.Voice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Voice typing.
+        /// </summary>
+        public static string Settings_Nav_VoiceTyping {
+            get {
+                return ResourceManager.GetString("Settings.Nav.VoiceTyping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aurelia Settings.
+        /// </summary>
+        public static string Settings_TitleBar {
+            get {
+                return ResourceManager.GetString("Settings.TitleBar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Python environment, models folder, logs and timing.
+        /// </summary>
+        public static string Voice_Advanced_Description {
+            get {
+                return ResourceManager.GetString("Voice.Advanced.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paths and troubleshooting.
+        /// </summary>
+        public static string Voice_Advanced_Header {
+            get {
+                return ResourceManager.GetString("Voice.Advanced.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse….
+        /// </summary>
+        public static string Voice_Browse {
+            get {
+                return ResourceManager.GetString("Voice.Browse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose the models folder.
+        /// </summary>
+        public static string Voice_BrowseModelsTitle {
+            get {
+                return ResourceManager.GetString("Voice.BrowseModelsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose the Python environment folder.
+        /// </summary>
+        public static string Voice_BrowsePythonTitle {
+            get {
+                return ResourceManager.GetString("Voice.BrowsePythonTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keeps each phrase as a WAV file next to the logs. Leave this off normally..
+        /// </summary>
+        public static string Voice_DebugAudio_Description {
+            get {
+                return ResourceManager.GetString("Voice.DebugAudio.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save recorded audio for debugging.
+        /// </summary>
+        public static string Voice_DebugAudio_Header {
+            get {
+                return ResourceManager.GetString("Voice.DebugAudio.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NPU is the fastest and most power-efficient. GPU and CPU work on any PC..
+        /// </summary>
+        public static string Voice_Device_Description {
+            get {
+                return ResourceManager.GetString("Voice.Device.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run the model on.
+        /// </summary>
+        public static string Voice_Device_Header {
+            get {
+                return ResourceManager.GetString("Voice.Device.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lowercases the first word of a phrase that carries on a sentence you already started.
+        /// </summary>
+        public static string Voice_FixCaps_Description {
+            get {
+                return ResourceManager.GetString("Voice.FixCaps.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix capitals mid-sentence.
+        /// </summary>
+        public static string Voice_FixCaps_Header {
+            get {
+                return ResourceManager.GetString("Voice.FixCaps.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Advanced.
+        /// </summary>
+        public static string Voice_Group_Advanced {
+            get {
+                return ResourceManager.GetString("Voice.Group.Advanced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Memory.
+        /// </summary>
+        public static string Voice_Group_Memory {
+            get {
+                return ResourceManager.GetString("Voice.Group.Memory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overlay.
+        /// </summary>
+        public static string Voice_Group_Overlay {
+            get {
+                return ResourceManager.GetString("Voice.Group.Overlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shortcut.
+        /// </summary>
+        public static string Voice_Group_Shortcut {
+            get {
+                return ResourceManager.GetString("Voice.Group.Shortcut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speech.
+        /// </summary>
+        public static string Voice_Group_Speech {
+            get {
+                return ResourceManager.GetString("Voice.Group.Speech", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Typing.
+        /// </summary>
+        public static string Voice_Group_Typing {
+            get {
+                return ResourceManager.GetString("Voice.Group.Typing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn on to dictate into any app with a shortcut. Nothing runs while it's off..
+        /// </summary>
+        public static string Voice_Hero_OffHint {
+            get {
+                return ResourceManager.GetString("Voice.Hero.OffHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aurelia Voice stopped.
+        /// </summary>
+        public static string Voice_HostError_Title {
+            get {
+                return ResourceManager.GetString("Voice.HostError.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Press it to start talking, and again to stop.
+        /// </summary>
+        public static string Voice_Hotkey_Description {
+            get {
+                return ResourceManager.GetString("Voice.Hotkey.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dictation shortcut.
+        /// </summary>
+        public static string Voice_Hotkey_Header {
+            get {
+                return ResourceManager.GetString("Voice.Hotkey.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ctrl + Alt + V is Paste Special in Microsoft Office..
+        /// </summary>
+        public static string Voice_Hotkey_OfficeNote {
+            get {
+                return ResourceManager.GetString("Voice.Hotkey.OfficeNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Frees memory when you're not dictating. 0 keeps the model loaded..
+        /// </summary>
+        public static string Voice_IdleUnload_Description {
+            get {
+                return ResourceManager.GetString("Voice.IdleUnload.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unload the model after (idle minutes).
+        /// </summary>
+        public static string Voice_IdleUnload_Header {
+            get {
+                return ResourceManager.GetString("Voice.IdleUnload.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The language you speak. Detecting it automatically is a little slower..
+        /// </summary>
+        public static string Voice_Language_Description {
+            get {
+                return ResourceManager.GetString("Voice.Language.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language.
+        /// </summary>
+        public static string Voice_Language_Header {
+            get {
+                return ResourceManager.GetString("Voice.Language.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ~{0} ms per pass.
+        /// </summary>
+        public static string Voice_LatencyFormat {
+            get {
+                return ResourceManager.GetString("Voice.LatencyFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to So dictated text doesn't run into what's already there.
+        /// </summary>
+        public static string Voice_LeadingSpace_Description {
+            get {
+                return ResourceManager.GetString("Voice.LeadingSpace.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a space before each phrase.
+        /// </summary>
+        public static string Voice_LeadingSpace_Header {
+            get {
+                return ResourceManager.GetString("Voice.LeadingSpace.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open logs.
+        /// </summary>
+        public static string Voice_Logs_Button {
+            get {
+                return ResourceManager.GetString("Voice.Logs.Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The folder with Aurelia Voice's log files.
+        /// </summary>
+        public static string Voice_Logs_Description {
+            get {
+                return ResourceManager.GetString("Voice.Logs.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Logs.
+        /// </summary>
+        public static string Voice_Logs_Header {
+            get {
+                return ResourceManager.GetString("Voice.Logs.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Which input to listen to.
+        /// </summary>
+        public static string Voice_Microphone_Description {
+            get {
+                return ResourceManager.GetString("Voice.Microphone.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Microphone.
+        /// </summary>
+        public static string Voice_Microphone_Header {
+            get {
+                return ResourceManager.GetString("Voice.Microphone.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Larger models are more accurate but slower to load.
+        /// </summary>
+        public static string Voice_Model_Description {
+            get {
+                return ResourceManager.GetString("Voice.Model.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speech model.
+        /// </summary>
+        public static string Voice_Model_Header {
+            get {
+                return ResourceManager.GetString("Voice.Model.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The speech model didn't load.
+        /// </summary>
+        public static string Voice_ModelError_Title {
+            get {
+                return ResourceManager.GetString("Voice.ModelError.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Where speech models are kept. Each model is a folder inside it..
+        /// </summary>
+        public static string Voice_ModelsRoot_Description {
+            get {
+                return ResourceManager.GetString("Voice.ModelsRoot.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Models folder.
+        /// </summary>
+        public static string Voice_ModelsRoot_Header {
+            get {
+                return ResourceManager.GetString("Voice.ModelsRoot.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ms.
+        /// </summary>
+        public static string Voice_MsFormat {
+            get {
+                return ResourceManager.GetString("Voice.MsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to or press.
+        /// </summary>
+        public static string Voice_OrPress {
+            get {
+                return ResourceManager.GetString("Voice.OrPress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How often the overlay refreshes the words it has heard so far.
+        /// </summary>
+        public static string Voice_PartialInterval_Description {
+            get {
+                return ResourceManager.GetString("Voice.PartialInterval.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live preview interval (ms).
+        /// </summary>
+        public static string Voice_PartialInterval_Header {
+            get {
+                return ResourceManager.GetString("Voice.PartialInterval.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Python virtual environment (venv) Aurelia Voice runs in.
+        /// </summary>
+        public static string Voice_PythonPath_Description {
+            get {
+                return ResourceManager.GetString("Voice.PythonPath.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Python environment.
+        /// </summary>
+        public static string Voice_PythonPath_Header {
+            get {
+                return ResourceManager.GetString("Voice.PythonPath.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart.
+        /// </summary>
+        public static string Voice_Restart {
+            get {
+                return ResourceManager.GetString("Voice.Restart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stops and relaunches the voice process.
+        /// </summary>
+        public static string Voice_RestartHost_Description {
+            get {
+                return ResourceManager.GetString("Voice.RestartHost.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart Aurelia Voice.
+        /// </summary>
+        public static string Voice_RestartHost_Header {
+            get {
+                return ResourceManager.GetString("Voice.RestartHost.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retry.
+        /// </summary>
+        public static string Voice_Retry {
+            get {
+                return ResourceManager.GetString("Voice.Retry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run setup.
+        /// </summary>
+        public static string Voice_Setup_Button {
+            get {
+                return ResourceManager.GetString("Voice.Setup.Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aurelia Voice needs a one-time setup: Python packages and a speech model, about 400 MB..
+        /// </summary>
+        public static string Voice_Setup_Message {
+            get {
+                return ResourceManager.GetString("Voice.Setup.Message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One-time setup.
+        /// </summary>
+        public static string Voice_Setup_Title {
+            get {
+                return ResourceManager.GetString("Voice.Setup.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How long a pause ends a phrase.
+        /// </summary>
+        public static string Voice_Silence_Description {
+            get {
+                return ResourceManager.GetString("Voice.Silence.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to End of phrase.
+        /// </summary>
+        public static string Voice_Silence_Header {
+            get {
+                return ResourceManager.GetString("Voice.Silence.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When off, the model loads quietly and you get a "Ready" notification instead.
+        /// </summary>
+        public static string Voice_Splash_Description {
+            get {
+                return ResourceManager.GetString("Voice.Splash.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show the loading screen at startup.
+        /// </summary>
+        public static string Voice_Splash_Header {
+            get {
+                return ResourceManager.GetString("Voice.Splash.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start dictation.
+        /// </summary>
+        public static string Voice_StartDictation {
+            get {
+                return ResourceManager.GetString("Voice.StartDictation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped after repeated errors.
+        /// </summary>
+        public static string Voice_Status_Failed {
+            get {
+                return ResourceManager.GetString("Voice.Status.Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Listening….
+        /// </summary>
+        public static string Voice_Status_Listening {
+            get {
+                return ResourceManager.GetString("Voice.Status.Listening", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading model….
+        /// </summary>
+        public static string Voice_Status_Loading {
+            get {
+                return ResourceManager.GetString("Voice.Status.Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Needs a one-time setup.
+        /// </summary>
+        public static string Voice_Status_NotInstalled {
+            get {
+                return ResourceManager.GetString("Voice.Status.NotInstalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Off.
+        /// </summary>
+        public static string Voice_Status_Off {
+            get {
+                return ResourceManager.GetString("Voice.Status.Off", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ready.
+        /// </summary>
+        public static string Voice_Status_Ready {
+            get {
+                return ResourceManager.GetString("Voice.Status.Ready", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restarting after a problem….
+        /// </summary>
+        public static string Voice_Status_Restarting {
+            get {
+                return ResourceManager.GetString("Voice.Status.Restarting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Starting….
+        /// </summary>
+        public static string Voice_Status_Starting {
+            get {
+                return ResourceManager.GetString("Voice.Status.Starting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Model unloaded — loads on next use.
+        /// </summary>
+        public static string Voice_Status_Unloaded {
+            get {
+                return ResourceManager.GetString("Voice.Status.Unloaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop dictation.
+        /// </summary>
+        public static string Voice_StopDictation {
+            get {
+                return ResourceManager.GetString("Voice.StopDictation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto.
+        /// </summary>
+        public static string Voice_Theme_Auto {
+            get {
+                return ResourceManager.GetString("Voice.Theme.Auto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Follows Aurelia.
+        /// </summary>
+        public static string Voice_Theme_AutoHint {
+            get {
+                return ResourceManager.GetString("Voice.Theme.AutoHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The look of the dictation overlay and its tray icon.
+        /// </summary>
+        public static string Voice_Theme_Description {
+            get {
+                return ResourceManager.GetString("Voice.Theme.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overlay theme.
+        /// </summary>
+        public static string Voice_Theme_Header {
+            get {
+                return ResourceManager.GetString("Voice.Theme.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ice.
+        /// </summary>
+        public static string Voice_Theme_Ice {
+            get {
+                return ResourceManager.GetString("Voice.Theme.Ice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Navy glass, ice blue.
+        /// </summary>
+        public static string Voice_Theme_IceHint {
+            get {
+                return ResourceManager.GetString("Voice.Theme.IceHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jellyfish.
+        /// </summary>
+        public static string Voice_Theme_Jellyfish {
+            get {
+                return ResourceManager.GetString("Voice.Theme.Jellyfish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deep sea, aqua.
+        /// </summary>
+        public static string Voice_Theme_JellyfishHint {
+            get {
+                return ResourceManager.GetString("Voice.Theme.JellyfishHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Off — nothing runs until you turn it on.
+        /// </summary>
+        public static string Voice_Tile_Off {
+            get {
+                return ResourceManager.GetString("Voice.Tile.Off", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ready on {0} · {1}.
+        /// </summary>
+        public static string Voice_Tile_ReadyFormat {
+            get {
+                return ResourceManager.GetString("Voice.Tile.ReadyFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ready · loads on first use · {0}.
+        /// </summary>
+        public static string Voice_Tile_UnloadedFormat {
+            get {
+                return ResourceManager.GetString("Voice.Tile.UnloadedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Advanced. Pause between typed characters — raise it if an app drops letters..
+        /// </summary>
+        public static string Voice_TypeDelay_Description {
+            get {
+                return ResourceManager.GetString("Voice.TypeDelay.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Typing delay (ms).
+        /// </summary>
+        public static string Voice_TypeDelay_Header {
+            get {
+                return ResourceManager.GetString("Voice.TypeDelay.Header", resourceCulture);
             }
         }
     }

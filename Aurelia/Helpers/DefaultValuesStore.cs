@@ -62,6 +62,16 @@ namespace Aurelia.Helpers
 
         #endregion
 
+        #region Voice typing (Aurelia Voice)
+
+        /// <summary>Off until the user turns it on: it needs a Python venv and models first.</summary>
+        public const bool VoiceTypingEnabled = false;
+
+        /// <summary>Where tools\setup.ps1 creates the venv by default (SPEC §11.2).</summary>
+        public const string VoicePythonPath = @"C:\npu\npu-env";
+
+        #endregion
+
         #endregion
 
         #region UI
@@ -111,13 +121,6 @@ namespace Aurelia.Helpers
         public const string FlyoutAccentColor = "#FF4CC2FF";
 
 
-
-        /// <summary>
-        /// Link every display's brightness by default. On a dual-screen laptop the two panels are
-        /// effectively one surface, so moving them together is what you want; it can be unlinked
-        /// from the brightness flyout.
-        /// </summary>
-        public const bool BrightnessSyncEnabled = true;
 
         /// <summary>
         /// How opaque the flyout stays when glass is on. Below roughly 0.6 the text starts to

@@ -128,6 +128,17 @@ namespace Aurelia.AppLifecycle
         /// </remarks>
         public static void PrepareToDie()
         {
+            // Stop Aurelia Voice (quit, up to 2 s, then kill). A no-op when the WM_QUERYENDSESSION
+            // path already asked it to quit, so that path never waits here.
+            try
+            {
+                FlyoutHandler.Instance?.VoiceTyping.Shutdown();
+            }
+            catch
+            {
+                // Dying regardless; the job object kills the sidecar with us.
+            }
+
             // Settings writes are debounced, so make sure anything still pending reaches disk
             // before the process goes away.
             Helpers.SettingsStore.Flush();

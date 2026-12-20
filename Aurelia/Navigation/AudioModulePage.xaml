@@ -1,62 +1,76 @@
-﻿<Page x:Class="Aurelia.Navigation.AudioModulePage"
+<Page x:Class="Aurelia.Navigation.AudioModulePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:Aurelia" xmlns:ui="http://schemas.modernwpf.com/2019"
       xmlns:toolkit="http://schemas.modernwpf.com/toolkit"
       xmlns:controls="clr-namespace:Aurelia.Controls"
       xmlns:utils="clr-namespace:Aurelia.Utilities"
       xmlns:resx="clr-namespace:Aurelia.Properties"
-      mc:Ignorable="d" 
+      mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800" DataContext="{x:Static local:FlyoutHandler.Instance}">
     <controls:ScrollViewerEx VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20,10">
-            <GroupBox>
-                <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_EnableModule_Audio}"
-                                 IsOn="{Binding AudioFlyoutHelper.IsEnabled}"
-                                 OnContent="{x:Static resx:Strings.Settings_On}"
-                                 OffContent="{x:Static resx:Strings.Settings_Off}" />
-            </GroupBox>
+        <StackPanel Style="{StaticResource SettingsPageContentStyle}">
+            <controls:FlyoutsOffBanner />
 
-            <TabControl IsEnabled="{Binding AudioFlyoutHelper.IsEnabled, Mode=OneWay}"
-                        Margin="-10,0" Style="{DynamicResource TabControlPivotStyle}">
-                <TabItem Header="{x:Static resx:Strings.GeneralSettings}">
-                    <ui:SimpleStackPanel Margin="10" Spacing="10">
-                        <ui:ToggleSwitch Header="{x:Static resx:Strings.AudioFlyoutHelper_ShowGSMTCInVolumeFlyout}"
-                                         IsOn="{Binding AudioFlyoutHelper.ShowGSMTCInVolumeFlyout}"
-                                         OnContent="{x:Static resx:Strings.Settings_On}"
-                                         OffContent="{x:Static resx:Strings.Settings_Off}" />
-                        <ui:ToggleSwitch Header="{x:Static resx:Strings.AudioFlyoutHelper_ShowVolumeControlInGSMTCFlyout}"
-                                         IsOn="{Binding AudioFlyoutHelper.ShowVolumeControlInGSMTCFlyout}"
-                                         OnContent="{x:Static resx:Strings.Settings_On}"
-                                         OffContent="{x:Static resx:Strings.Settings_Off}" />
-                    </ui:SimpleStackPanel>
-                </TabItem>
-                <TabItem Header="{x:Static resx:Strings.Settings_Modules_Audio_Media}">
-                    <ui:SimpleStackPanel Margin="10" Spacing="10">
-                        <ui:ToggleSwitch Header="{x:Static resx:Strings.AudioFlyoutHelper_ThumbnailAlignment}"
-                                         OnContent="{x:Static resx:Strings.Settings_Right}" OffContent="{x:Static resx:Strings.Settings_Left}"
-                                         IsOn="{Binding UIManager.AlignGSMTCThumbnailToRight}" />
-                        <ui:ToggleSwitch Header="{x:Static resx:Strings.AudioFlyoutHelper_UseThumbnailAsBackground}"
-                                         OnContent="{x:Static resx:Strings.Settings_On}" OffContent="{x:Static resx:Strings.Settings_Off}"
-                                         IsOn="{Binding UIManager.UseGSMTCThumbnailAsBackground}" />
-                        <ui:RadioButtons x:Name="orientationCmbBox" x:FieldModifier="private"
-                                         Header="{x:Static resx:Strings.AudioFlyoutHelper_SessionsPanelOrientation}"
-                                         ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
-                                         ItemsSource="{toolkit:EnumValues Type=Orientation}"
-                                         SelectedItem="{Binding UIManager.SessionsPanelOrientation}" />
-                        <ui:NumberBox Header="{x:Static resx:Strings.AudioFlyoutHelper_MaxVerticalSessionControlsCount}" MinWidth="240"
-                                      HorizontalAlignment="Left" Minimum="1" Maximum="10" SmallChange="1" LargeChange="2"
-                                      SpinButtonPlacementMode="Inline" Value="{Binding UIManager.MaxVerticalSessionControlsCount}"
-                                      Visibility="{Binding ElementName=orientationCmbBox, Path=SelectedIndex,
-                                        Converter={StaticResource IndexToVisibilityConverter}, ConverterParameter=1}" />
-                    </ui:SimpleStackPanel>
-                </TabItem>
-                <TabItem Header="{x:Static resx:Strings.Settings_Modules_Audio_Volume}" Visibility="Collapsed">
+            <StackPanel IsEnabled="{Binding FlyoutsEnabled}">
+                <controls:SettingsGroup>
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Audio}"
+                                           Header="{x:Static resx:Strings.Settings_EnableModule_Audio}"
+                                           Description="{x:Static resx:Strings.Audio_Enable_Description}">
+                        <controls:CardToggle IsOn="{Binding AudioFlyoutHelper.IsEnabled}" />
+                    </controls:SettingsCard>
+                </controls:SettingsGroup>
 
-                </TabItem>
-            </TabControl>
+                <StackPanel IsEnabled="{Binding AudioFlyoutHelper.IsEnabled, Mode=OneWay}">
+                    <controls:SettingsGroup Header="{x:Static resx:Strings.Settings_Modules_Audio_Volume}">
+                        <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.PlaySolid}"
+                                               Header="{x:Static resx:Strings.Audio_MediaInVolume_Header}"
+                                               Description="{x:Static resx:Strings.Audio_MediaInVolume_Description}">
+                            <controls:CardToggle IsOn="{Binding AudioFlyoutHelper.ShowGSMTCInVolumeFlyout}" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Volume3}"
+                                               Header="{x:Static resx:Strings.Audio_VolumeInMedia_Header}"
+                                               Description="{x:Static resx:Strings.Audio_VolumeInMedia_Description}">
+                            <controls:CardToggle IsOn="{Binding AudioFlyoutHelper.ShowVolumeControlInGSMTCFlyout}" />
+                        </controls:SettingsCard>
+                    </controls:SettingsGroup>
+
+                    <controls:SettingsGroup Header="{x:Static resx:Strings.Settings_Modules_Audio_Media}">
+                        <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Picture}"
+                                               Header="{x:Static resx:Strings.AudioFlyoutHelper_ThumbnailAlignment}"
+                                               Description="{x:Static resx:Strings.Audio_Thumbnail_Description}">
+                            <controls:CardToggle IsOn="{Binding UIManager.AlignGSMTCThumbnailToRight}"
+                                                 OnContent="{x:Static resx:Strings.Settings_Right}"
+                                                 OffContent="{x:Static resx:Strings.Settings_Left}" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Glass}"
+                                               Header="{x:Static resx:Strings.AudioFlyoutHelper_UseThumbnailAsBackground}"
+                                               Description="{x:Static resx:Strings.Audio_ThumbnailBackground_Description}">
+                            <controls:CardToggle IsOn="{Binding UIManager.UseGSMTCThumbnailAsBackground}" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.BulletedList}"
+                                               Header="{x:Static resx:Strings.AudioFlyoutHelper_SessionsPanelOrientation}"
+                                               Description="{x:Static resx:Strings.Audio_Orientation_Description}">
+                            <ComboBox x:Name="orientationCmbBox" x:FieldModifier="private"
+                                      Style="{StaticResource SettingsCardComboBoxStyle}"
+                                      ItemTemplate="{StaticResource LocalizedEnumItemTemplate}"
+                                      ItemsSource="{toolkit:EnumValues Type=Orientation}"
+                                      SelectedItem="{Binding UIManager.SessionsPanelOrientation}" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Sort}"
+                                               Header="{x:Static resx:Strings.AudioFlyoutHelper_MaxVerticalSessionControlsCount}"
+                                               Description="{x:Static resx:Strings.Audio_MaxSessions_Description}"
+                                               Visibility="{Binding ElementName=orientationCmbBox, Path=SelectedIndex,
+                                                   Converter={StaticResource IndexToVisibilityConverter}, ConverterParameter=1}">
+                            <ui:NumberBox Style="{StaticResource SettingsCardNumberBoxStyle}" Minimum="1" Maximum="10"
+                                          SmallChange="1" LargeChange="2"
+                                          Value="{Binding UIManager.MaxVerticalSessionControlsCount}" />
+                        </controls:SettingsCard>
+                    </controls:SettingsGroup>
+                </StackPanel>
+            </StackPanel>
         </StackPanel>
     </controls:ScrollViewerEx>
 </Page>

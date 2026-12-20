@@ -43,9 +43,8 @@ dotnet run   --project Aurelia/Aurelia.csproj -p:Platform=x64
 If you're changing how the flyout is detected or positioned, please say which Windows build you
 tested on — that's the part most likely to behave differently across versions.
 
-The `AureliaBridge`, `AureliaHost` and `Aurelia.Package` projects are only used for
-MSIX packaging and need Visual Studio with the C++ and packaging workloads. Normal builds and the
-shipped installer don't touch them.
+Voice typing lives in [`npu-dictate/`](npu-dictate) (Python). Its own
+[README](npu-dictate/README.md) covers setup, tests and the tools for checking it end to end.
 
 ## Translations
 

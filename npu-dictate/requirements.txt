@@ -1,0 +1,14 @@
+# Runtime dependencies for Aurelia Voice (npu-dictate), pinned to the versions tested on
+# Intel Core Ultra X9 388H (Panther Lake) with NPU driver 32.0.100.4841.
+#
+# Deliberately absent: torch, transformers, optimum, nncf. They are only needed to *export*
+# models, and PyTorch alone can add 1-2 GB of RAM. tools/setup.ps1 downloads Intel's
+# pre-converted OpenVINO IR models instead, so the app never needs them.
+openvino==2026.5.1
+openvino-genai==2026.5.1.0
+openvino-tokenizers==2026.5.1.0
+PySide6-Essentials==6.12.1
+sounddevice==0.5.6
+numpy==2.5.5
+onnxruntime==1.32.0
+soxr==1.2.0

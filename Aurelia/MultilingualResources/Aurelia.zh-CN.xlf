@@ -236,10 +236,6 @@
           <source>Open a new issue</source>
           <target state="needs-review-translation" state-qualifier="mt-suggestion">创建新 Issue</target>
         </trans-unit>
-        <trans-unit id="About.RateAndReview" translate="yes" xml:space="preserve">
-          <source>Rate and Review on Microsoft Store</source>
-          <target state="needs-review-translation" state-qualifier="mt-suggestion">去 Microsoft Store 评分并发送评价</target>
-        </trans-unit>
         <trans-unit id="About.Version" translate="yes" xml:space="preserve">
           <source>Version : </source>
           <target state="needs-review-translation" state-qualifier="mt-suggestion">版本：</target>

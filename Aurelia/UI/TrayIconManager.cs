@@ -40,9 +40,22 @@ namespace Aurelia.UI
                 Command = CommonCommands.ExitAppCommand
             };
 
+            // Voice typing on/off, so it's one right-click away without opening Settings.
+            var voiceItem = new MenuItem()
+            {
+                Header = Properties.Strings.Settings_Nav_VoiceTyping,
+                Icon = new FontIcon() { Glyph = CommonGlyphs.Microphone },
+                IsCheckable = true
+            };
+            voiceItem.SetBinding(MenuItem.IsCheckedProperty, new System.Windows.Data.Binding(nameof(Voice.VoiceTypingService.IsEnabled))
+            {
+                Source = FlyoutHandler.Instance.VoiceTyping,
+                Mode = System.Windows.Data.BindingMode.TwoWay
+            });
+
             TaskbarIconContextMenu = new ContextMenu()
             {
-                Items = { settingsItem, exitItem }
+                Items = { voiceItem, settingsItem, new Separator(), exitItem }
             };
 
             TaskbarIconToolTip = new ToolTip() { Content = Program.AppName };

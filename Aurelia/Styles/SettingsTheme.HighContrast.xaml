@@ -1,0 +1,54 @@
+<!--
+    Settings window colours for the high contrast theme. Merged into App.xaml's ThemeResources "HighContrast"
+    dictionary, so ModernWpf swaps it in whenever the app theme changes. Shape and type tokens that
+    don't change with the theme are in SettingsTheme.xaml.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.modernwpf.com/2019"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <SolidColorBrush x:Key="SettingsWindowBackgroundBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsJellyfishWindowBackgroundBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsPaneOverlayBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsJellyfishPaneOverlayBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsJellyfishGlowBrush" Color="Transparent" />
+
+    <SolidColorBrush x:Key="SettingsLayerBackgroundBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsLayerBorderBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+
+    <SolidColorBrush x:Key="SettingsCardBackgroundBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsCardHoverOverlayBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="SettingsCardPressedOverlayBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="SettingsCardBorderBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+    <SolidColorBrush x:Key="SettingsDividerBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+    <SolidColorBrush x:Key="SettingsSubtleFillBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+
+    <SolidColorBrush x:Key="SettingsPrimaryTextBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+    <SolidColorBrush x:Key="SettingsSecondaryTextBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+    <SolidColorBrush x:Key="SettingsTertiaryTextBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+    <SolidColorBrush x:Key="SettingsDisabledTextBrush" Color="{ui:ThemeResource SystemColorGrayTextColor}" />
+
+    <SolidColorBrush x:Key="SettingsAccentTextBrush" Color="{ui:ThemeResource SystemColorHotlightColor}" />
+    <SolidColorBrush x:Key="SettingsAccentIconBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+    <SolidColorBrush x:Key="SettingsAccentSoftBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsAccentFillBrush" Color="{ui:ThemeResource SystemColorHighlightColor}" />
+    <SolidColorBrush x:Key="SettingsTextOnAccentBrush" Color="{ui:ThemeResource SystemColorHighlightTextColor}" />
+
+    <SolidColorBrush x:Key="SettingsKeyCapBackgroundBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsKeyCapBorderBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+    <SolidColorBrush x:Key="SettingsKeyCapShadowBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+
+    <SolidColorBrush x:Key="SettingsInfoBackgroundBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsSuccessBackgroundBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsWarningBackgroundBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsErrorBackgroundBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <SolidColorBrush x:Key="SettingsSuccessBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+    <SolidColorBrush x:Key="SettingsWarningBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+    <SolidColorBrush x:Key="SettingsErrorBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+    <SolidColorBrush x:Key="SettingsNeutralStatusBrush" Color="{ui:ThemeResource SystemColorWindowTextColor}" />
+
+    <SolidColorBrush x:Key="SettingsHeroBaseBrush" Color="{ui:ThemeResource SystemColorWindowColor}" />
+    <sys:Double x:Key="SettingsHeroAccentOpacity">0</sys:Double>
+</ResourceDictionary>

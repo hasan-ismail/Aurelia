@@ -1,4 +1,4 @@
-﻿<Page x:Class="Aurelia.Navigation.LockKeysModulePage"
+<Page x:Class="Aurelia.Navigation.LockKeysModulePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -9,24 +9,54 @@
       xmlns:resx="clr-namespace:Aurelia.Properties"
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800" DataContext="{x:Static local:FlyoutHandler.Instance}">
+    <Page.Resources>
+        <!-- Each key is pictured as its key cap, all the same width so the headers line up. -->
+        <Style x:Key="LockKeyCap" TargetType="controls:KeyCap">
+            <Setter Property="Width" Value="52" />
+        </Style>
+    </Page.Resources>
     <controls:ScrollViewerEx VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20,10">
-            <GroupBox>
-                <ui:ToggleSwitch Header="{x:Static resx:Strings.Settings_EnableModule_LockKeys}"
-                                 IsOn="{Binding LockKeysFlyoutHelper.IsEnabled}"
-                                 OnContent="{x:Static resx:Strings.Settings_On}"
-                                 OffContent="{x:Static resx:Strings.Settings_Off}" />
-            </GroupBox>
+        <StackPanel Style="{StaticResource SettingsPageContentStyle}">
+            <controls:FlyoutsOffBanner />
 
-            <GroupBox IsEnabled="{Binding LockKeysFlyoutHelper.IsEnabled, Mode=OneWay}"
-                      Header="{x:Static resx:Strings.LockKeysFlyoutHelper_SelectKeyDescription}">
-                <ui:SimpleStackPanel Spacing="10">
-                    <CheckBox Content="{x:Static resx:Strings.LockKeysFlyoutHelper_CapsLock}" IsChecked="{Binding LockKeysFlyoutHelper.CapsLockEnabled}" />
-                    <CheckBox Content="{x:Static resx:Strings.LockKeysFlyoutHelper_NumLock}" IsChecked="{Binding LockKeysFlyoutHelper.NumLockEnabled}" />
-                    <CheckBox Content="{x:Static resx:Strings.LockKeysFlyoutHelper_ScrollLock}" IsChecked="{Binding LockKeysFlyoutHelper.ScrollLockEnabled}" />
-                    <CheckBox Content="{x:Static resx:Strings.LockKeysFlyoutHelper_Insert}" IsChecked="{Binding LockKeysFlyoutHelper.InsertEnabled}" />
-                </ui:SimpleStackPanel>
-            </GroupBox>
+            <StackPanel IsEnabled="{Binding FlyoutsEnabled}">
+                <controls:SettingsGroup>
+                    <controls:SettingsCard Icon="{x:Static utils:CommonGlyphs.Lock}"
+                                           Header="{x:Static resx:Strings.Settings_EnableModule_LockKeys}"
+                                           Description="{x:Static resx:Strings.LockKeys_Enable_Description}">
+                        <controls:CardToggle IsOn="{Binding LockKeysFlyoutHelper.IsEnabled}" />
+                    </controls:SettingsCard>
+                </controls:SettingsGroup>
+
+                <controls:SettingsGroup Header="{x:Static resx:Strings.LockKeys_Group}"
+                                        Description="{x:Static resx:Strings.LockKeysFlyoutHelper_SelectKeyDescription}"
+                                        IsEnabled="{Binding LockKeysFlyoutHelper.IsEnabled, Mode=OneWay}">
+                    <controls:SettingsCard Header="{x:Static resx:Strings.LockKeysFlyoutHelper_CapsLock}">
+                        <controls:SettingsCard.IconContent>
+                            <controls:KeyCap Content="Caps" Style="{StaticResource LockKeyCap}" />
+                        </controls:SettingsCard.IconContent>
+                        <controls:CardToggle IsOn="{Binding LockKeysFlyoutHelper.CapsLockEnabled}" />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="{x:Static resx:Strings.LockKeysFlyoutHelper_NumLock}">
+                        <controls:SettingsCard.IconContent>
+                            <controls:KeyCap Content="Num" Style="{StaticResource LockKeyCap}" />
+                        </controls:SettingsCard.IconContent>
+                        <controls:CardToggle IsOn="{Binding LockKeysFlyoutHelper.NumLockEnabled}" />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="{x:Static resx:Strings.LockKeysFlyoutHelper_ScrollLock}">
+                        <controls:SettingsCard.IconContent>
+                            <controls:KeyCap Content="ScrLk" Style="{StaticResource LockKeyCap}" />
+                        </controls:SettingsCard.IconContent>
+                        <controls:CardToggle IsOn="{Binding LockKeysFlyoutHelper.ScrollLockEnabled}" />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="{x:Static resx:Strings.LockKeysFlyoutHelper_Insert}">
+                        <controls:SettingsCard.IconContent>
+                            <controls:KeyCap Content="Ins" Style="{StaticResource LockKeyCap}" />
+                        </controls:SettingsCard.IconContent>
+                        <controls:CardToggle IsOn="{Binding LockKeysFlyoutHelper.InsertEnabled}" />
+                    </controls:SettingsCard>
+                </controls:SettingsGroup>
+            </StackPanel>
         </StackPanel>
     </controls:ScrollViewerEx>
 </Page>
