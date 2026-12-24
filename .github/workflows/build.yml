@@ -40,6 +40,16 @@ jobs:
       - name: Restore
         run: dotnet restore Aurelia/Aurelia.csproj -r ${{ matrix.rid }} -p:Platform=${{ matrix.platform }}
 
+      # Not kept in git; shipped with voice typing. Pinned to a release and verified.
+      - name: Fetch the Silero VAD model
+        shell: pwsh
+        run: |
+          $out = 'npu-dictate/npu_dictate/assets/silero_vad.onnx'
+          New-Item -ItemType Directory -Force (Split-Path $out) | Out-Null
+          Invoke-WebRequest 'https://github.com/snakers4/silero-vad/raw/v6.3/src/silero_vad/data/silero_vad.onnx' -OutFile $out
+          $hash = (Get-FileHash $out -Algorithm SHA256).Hash
+          if ($hash -ne 'F6F4407B41E05E277E7F5CFD9B9AE957B1DFE763C6076A934734C0B448E09B31') { throw "Unexpected checksum $hash" }
+
       - name: Publish (self-contained, portable)
         run: >
           dotnet publish Aurelia/Aurelia.csproj
